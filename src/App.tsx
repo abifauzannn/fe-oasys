@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { ScrollSmoother } from 'gsap/ScrollSmoother'
 import oasysLogo from './assets/oasys-logo.png'
+
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother)
 
 const partners = [
   {
@@ -22,26 +27,29 @@ const partners = [
 
 function App() {
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [scrollY, setScrollY] = useState(0)
   const [overDark, setOverDark] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrollY(window.scrollY)
-      const dark = document.getElementById('ai-demo')
-      if (dark) {
-        const rect = dark.getBoundingClientRect()
-        const isDark = rect.top <= 80 && rect.bottom > 80
-        setOverDark((prev) => (prev === isDark ? prev : isDark))
-      }
-    }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    const smoother = ScrollSmoother.create({
+      wrapper: '#smooth-wrapper',
+      content: '#smooth-content',
+      smooth: 1.2,
+      effects: true,
+      normalizeScroll: true,
+    })
 
-  const heroOffset = scrollY * 0.35
-  const heroFade = Math.max(0, 1 - scrollY / 700)
+    const darkTrigger = ScrollTrigger.create({
+      trigger: '#ai-demo',
+      start: 'top 80px',
+      end: 'bottom 80px',
+      onToggle: (self) => setOverDark(self.isActive),
+    })
+
+    return () => {
+      darkTrigger.kill()
+      smoother.kill()
+    }
+  }, [])
 
   return (
     <>
@@ -130,10 +138,12 @@ function App() {
         </div>
       </nav>
 
+      <div id="smooth-wrapper">
+        <div id="smooth-content">
       <section id="beranda" className="relative min-h-screen w-full overflow-hidden flex items-center pt-24 pb-16">
         <div
           className="absolute inset-0 z-0 pointer-events-none"
-          style={{ transform: `translateY(${scrollY * 0.2}px)` }}
+          data-speed="0.8"
         >
           <div className="absolute top-24 left-[10%] w-72 h-72 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float"></div>
           <div className="absolute top-40 right-[10%] w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float-delayed"></div>
@@ -141,7 +151,7 @@ function App() {
 
         <div
           className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full"
-          style={{ transform: `translateY(${heroOffset}px)`, opacity: heroFade }}
+          data-speed="0.9"
         >
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center min-h-[calc(100vh-8rem)]">
             <div className="text-center lg:text-left">
@@ -326,11 +336,11 @@ function App() {
         <div id="ai-demo" className="relative min-h-screen w-full flex items-center bg-slate-900 py-24 overflow-hidden">
           <div className="absolute inset-0 z-0 pointer-events-none">
             <div className="absolute top-0 right-0 w-full h-full bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10"></div>
-            <div className="absolute -top-40 -right-40 w-[600px] h-[600px] bg-purple-600/20 rounded-full blur-[120px] mix-blend-screen animate-pulse"></div>
-            <div className="absolute -bottom-40 -left-40 w-[600px] h-[600px] bg-blue-600/20 rounded-full blur-[120px] mix-blend-screen animate-pulse" style={{ animationDelay: '1.5s' }}></div>
+            <div className="absolute -top-40 -right-40 w-[600px] h-[600px] bg-purple-600/20 rounded-full blur-[120px] mix-blend-screen animate-pulse" data-speed="1.2"></div>
+            <div className="absolute -bottom-40 -left-40 w-[600px] h-[600px] bg-blue-600/20 rounded-full blur-[120px] mix-blend-screen animate-pulse" style={{ animationDelay: '1.5s' }} data-speed="1.2"></div>
           </div>
 
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10" data-speed="0.95">
             <div className="text-center mb-16">
               <div className="inline-flex items-center px-4 py-2 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-sm font-bold mb-4 backdrop-blur-md">
                 <i className="fas fa-sparkles text-yellow-400 mr-2"></i> Powered by Gemini AI
@@ -400,6 +410,8 @@ function App() {
           </div>
         </div>
       </section>
+        </div>
+      </div>
     </>
   )
 }
