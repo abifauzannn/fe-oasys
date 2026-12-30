@@ -25,6 +25,36 @@ const partners = [
   },
 ]
 
+const products = [
+  {
+    name: 'OASYS SIAKAD',
+    tag: 'Akademik',
+    icon: 'fa-graduation-cap',
+    color: 'from-blue-500 to-indigo-600',
+    glow: 'bg-blue-500/20',
+    desc: 'Kelola seluruh siklus akademik dari KRS, KHS, presensi, hingga pelaporan Feeder DIKTI dalam satu sistem terintegrasi.',
+    points: ['KRS & KHS Online', 'Presensi & Jadwal Kuliah', 'Sinkronisasi Feeder DIKTI'],
+  },
+  {
+    name: 'OASYS PMB',
+    tag: 'Penerimaan',
+    icon: 'fa-user-plus',
+    color: 'from-purple-500 to-pink-600',
+    glow: 'bg-purple-500/20',
+    desc: 'Digitalisasi proses penerimaan mahasiswa baru mulai dari pendaftaran, seleksi, hingga daftar ulang secara real-time.',
+    points: ['Pendaftaran Online', 'Seleksi & Pengumuman', 'Dashboard Calon Mahasiswa'],
+  },
+  {
+    name: 'OASYS Finance',
+    tag: 'Keuangan',
+    icon: 'fa-wallet',
+    color: 'from-emerald-500 to-teal-600',
+    glow: 'bg-emerald-500/20',
+    desc: 'Pantau tagihan, pembayaran, dan laporan keuangan kampus dengan transparan, akurat, dan mudah direkonsiliasi.',
+    points: ['Tagihan BPP/UKT', 'Virtual Account & Payment', 'Laporan Keuangan Real-time'],
+  },
+]
+
 function App() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [overDark, setOverDark] = useState(false)
@@ -45,7 +75,30 @@ function App() {
       onToggle: (self) => setOverDark(self.isActive),
     })
 
+    const productCtx = gsap.context(() => {
+      const track = document.querySelector<HTMLElement>('.products-track')
+      const section = document.querySelector<HTMLElement>('#produk')
+      if (!track || !section) return
+      const getDistance = () => Math.max(0, track.scrollWidth - window.innerWidth)
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: () => `+=${getDistance()}`,
+          pin: true,
+          scrub: 1,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      })
+      tl.to(track, { x: () => -getDistance(), ease: 'none' }, 0)
+      tl.fromTo('.produk-parallax-bg', { xPercent: -10 }, { xPercent: 10, ease: 'none' }, 0)
+      tl.fromTo('.produk-parallax-fg', { x: -90 }, { x: 90, ease: 'none' }, 0)
+      tl.fromTo('.produk-parallax-num', { x: 140 }, { x: -40, ease: 'none' }, 0)
+    }, '#produk')
+
     return () => {
+      productCtx.revert()
       darkTrigger.kill()
       smoother.kill()
     }
@@ -408,6 +461,128 @@ function App() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="fitur" className="relative min-h-screen w-full flex items-center py-24 overflow-hidden">
+        <div className="absolute top-10 right-[8%] w-80 h-80 bg-blue-200/40 rounded-full blur-3xl pointer-events-none" data-speed="0.85"></div>
+        <div className="absolute bottom-10 left-[8%] w-80 h-80 bg-purple-200/40 rounded-full blur-3xl pointer-events-none" data-speed="0.85"></div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10" data-speed="0.95">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6 tracking-tight">Mengapa Memilih OASYS?</h2>
+            <p className="text-xl text-slate-600 font-medium">Kami memahami tantangan manajemen kampus. Oasys hadir sebagai solusi investasi jangka panjang tanpa beban awal.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="glass-card p-10 rounded-3xl group">
+              <div className="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center text-brand-600 text-3xl mb-8 group-hover:scale-110 group-hover:bg-brand-600 group-hover:text-white transition-all duration-300 shadow-sm">
+                <i className="fas fa-coins"></i>
+              </div>
+              <h3 className="text-2xl font-bold text-slate-900 mb-4 group-hover:text-brand-600 transition-colors">Tanpa Biaya Instalasi</h3>
+              <p className="text-slate-600 leading-relaxed">
+                Layanan berbasis SaaS. Tidak perlu biaya besar untuk server fisik atau instalasi awal. Cukup berlangganan per semester.
+              </p>
+            </div>
+
+            <div className="glass-card p-10 rounded-3xl group">
+              <div className="w-16 h-16 bg-purple-50 rounded-2xl flex items-center justify-center text-purple-600 text-3xl mb-8 group-hover:scale-110 group-hover:bg-purple-600 group-hover:text-white transition-all duration-300 shadow-sm">
+                <i className="fas fa-sync-alt"></i>
+              </div>
+              <h3 className="text-2xl font-bold text-slate-900 mb-4 group-hover:text-purple-600 transition-colors">Integrasi Feeder DIKTI</h3>
+              <p className="text-slate-600 leading-relaxed">
+                Pelaporan data ke Pangkalan Data Pendidikan Tinggi menjadi otomatis, akurat, dan meminimalisir kesalahan manusia.
+              </p>
+            </div>
+
+            <div className="glass-card p-10 rounded-3xl group">
+              <div className="w-16 h-16 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600 text-3xl mb-8 group-hover:scale-110 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-300 shadow-sm">
+                <i className="fas fa-rocket"></i>
+              </div>
+              <h3 className="text-2xl font-bold text-slate-900 mb-4 group-hover:text-emerald-600 transition-colors">Support Merdeka Belajar</h3>
+              <p className="text-slate-600 leading-relaxed">
+                Sistem dirancang fleksibel untuk mendukung implementasi kurikulum Merdeka Belajar Kampus Merdeka (MBKM).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="produk" className="relative w-full overflow-hidden bg-slate-50">
+        <div className="products-track flex h-screen will-change-transform">
+          <div className="w-screen h-screen flex-shrink-0 flex items-center justify-center relative overflow-hidden border-r border-slate-200/60">
+            <div className="produk-parallax-bg absolute top-16 left-[8%] w-80 h-80 bg-blue-200/50 rounded-full blur-3xl pointer-events-none"></div>
+            <div className="produk-parallax-bg absolute bottom-16 right-[8%] w-80 h-80 bg-purple-200/50 rounded-full blur-3xl pointer-events-none"></div>
+            <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
+              <span className="inline-flex items-center px-4 py-2 rounded-full bg-white border border-slate-200 text-brand-700 text-sm font-bold mb-6 shadow-sm">
+                Produk OASYS
+              </span>
+              <h2 className="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 tracking-tight leading-tight">
+                Satu Ekosistem untuk <br />
+                <span className="text-gradient">Kampus Digital</span>
+              </h2>
+              <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+                OASYS menghadirkan rangkaian produk modular yang saling terintegrasi untuk mengelola akademik, penerimaan mahasiswa, hingga keuangan kampus.
+              </p>
+              <div className="flex items-center justify-center gap-3 text-slate-400">
+                <span className="text-sm font-semibold tracking-widest uppercase">Scroll untuk jelajahi</span>
+                <i className="fas fa-arrow-right animate-pulse"></i>
+              </div>
+            </div>
+          </div>
+
+          {products.map((p, i) => (
+            <div
+              key={p.name}
+              className="w-screen h-screen flex-shrink-0 flex items-center relative overflow-hidden bg-white border-r border-slate-100"
+            >
+              <div className={`produk-parallax-bg absolute top-10 right-[-5%] w-[45%] h-[70%] ${p.glow} blur-3xl opacity-40 pointer-events-none`}></div>
+              <div className={`produk-parallax-num absolute left-[6%] top-1/2 -translate-y-1/2 text-[18rem] md:text-[24rem] font-extrabold text-slate-100/80 leading-none select-none pointer-events-none`}>
+                0{i + 1}
+              </div>
+              <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+                <div className="produk-parallax-fg">
+                  <div className="flex items-center gap-4 mb-6">
+                    <span className="text-6xl md:text-7xl font-extrabold text-slate-200">0{i + 1}</span>
+                    <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-bold text-white bg-gradient-to-r ${p.color}`}>
+                      {p.tag}
+                    </span>
+                  </div>
+                  <h3 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-5 tracking-tight">{p.name}</h3>
+                  <p className="text-lg text-slate-600 leading-relaxed mb-8 max-w-xl">{p.desc}</p>
+                  <ul className="space-y-4">
+                    {p.points.map((pt) => (
+                      <li key={pt} className="flex items-center gap-3 text-slate-700 font-medium">
+                        <span className={`w-8 h-8 rounded-lg bg-gradient-to-br ${p.color} flex items-center justify-center text-white text-sm shadow-sm`}>
+                          <i className="fas fa-check"></i>
+                        </span>
+                        {pt}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className={`relative produk-parallax-fg ${i === products.length - 1 ? 'lg:mr-16' : ''}`}>
+                  <div className={`absolute -inset-4 bg-gradient-to-r ${p.color} rounded-[2rem] blur-2xl opacity-20`}></div>
+                  <div className="relative glass rounded-3xl p-8 md:p-10 border border-white/70 shadow-2xl">
+                    <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${p.color} flex items-center justify-center text-white text-2xl shadow-lg mb-6`}>
+                      <i className={`fas ${p.icon}`}></i>
+                    </div>
+                    <p className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-2">Modul</p>
+                    <p className="text-2xl font-bold text-slate-900 mb-6">{p.name}</p>
+                    <div className="space-y-3">
+                      {p.points.map((pt) => (
+                        <div key={pt} className="flex items-center justify-between bg-slate-50 rounded-xl px-4 py-3 border border-slate-100">
+                          <span className="text-sm font-medium text-slate-700">{pt}</span>
+                          <i className="fas fa-arrow-right text-slate-300 text-xs"></i>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
         </div>
