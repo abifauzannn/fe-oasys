@@ -1,0 +1,1052 @@
+<html lang="id" class="scroll-smooth"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OASYS - Operational and Academic System</title>
+    <meta name="description" content="Sistem Informasi Akademik Terintegrasi (SaaS) untuk Kampus Digital. Mendukung Feeder DIKTI dan Merdeka Belajar.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="icon" type="image/x-icon" href="../assets/oasys-logo.png">
+
+    <!-- Chart.js for Dashboard Demo -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom Config for Brand Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        },
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+                        'glow': '0 0 20px rgba(59, 130, 246, 0.5)',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Animated Mesh Gradient Background */
+        .mesh-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%),
+                        radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%),
+                        radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+            background-size: 200% 200%;
+            background:
+                radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.15), transparent 25%);
+            background-color: #f8fafc;
+        }
+
+        /* Glassmorphism Classes */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+        }
+
+        .glass-dark {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.85);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: float 7s ease-in-out infinite 2s;
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-ai {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Dashboard specific styles */
+        .dash-sidebar-item {
+            @apply flex items-center gap-3 px-4 py-3 text-slate-400 rounded-xl hover:bg-slate-800 hover:text-white transition cursor-pointer;
+        }
+        .dash-sidebar-item.active {
+            @apply bg-brand-600 text-white shadow-glow;
+        }
+
+        /* Markdown generated content styling */
+        .prose-custom h3 { @apply text-lg font-bold text-slate-800 mb-2 mt-4; }
+        .prose-custom ul { @apply list-disc list-inside mb-4 text-slate-600; }
+        .prose-custom p { @apply mb-3 text-slate-600 leading-relaxed; }
+        .prose-custom strong { @apply text-slate-800 font-semibold; }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Plus Jakarta Sans", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.-inset-1{inset:-0.25rem}.inset-0{inset:0px}.-bottom-8{bottom:-2rem}.left-1\/3{left:33.333333%}.left-20{left:5rem}.right-1{right:0.25rem}.right-20{right:5rem}.top-1{top:0.25rem}.top-20{top:5rem}.top-40{top:10rem}.-bottom-10{bottom:-2.5rem}.-bottom-2{bottom:-0.5rem}.-bottom-40{bottom:-10rem}.-bottom-6{bottom:-1.5rem}.-left-40{left:-10rem}.-left-6{left:-1.5rem}.-right-40{right:-10rem}.-top-40{top:-10rem}.bottom-0{bottom:0px}.left-0{left:0px}.left-1\/2{left:50%}.right-0{right:0px}.top-0{top:0px}.z-10{z-index:10}.z-50{z-index:50}.z-\[-1\]{z-index:-1}.z-0{z-index:0}.z-20{z-index:20}.order-1{order:1}.order-2{order:2}.mx-auto{margin-left:auto;margin-right:auto}.-mt-1{margin-top:-0.25rem}.mb-1{margin-bottom:0.25rem}.mb-10{margin-bottom:2.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mr-1{margin-right:0.25rem}.mr-2{margin-right:0.5rem}.mr-3{margin-right:0.75rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.-mr-10{margin-right:-2.5rem}.-mt-10{margin-top:-2.5rem}.mb-16{margin-bottom:4rem}.mb-2{margin-bottom:0.5rem}.mb-20{margin-bottom:5rem}.mb-3{margin-bottom:0.75rem}.mt-16{margin-top:4rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-square{aspect-ratio:1 / 1}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-16{height:4rem}.h-2{height:0.5rem}.h-20{height:5rem}.h-40{height:10rem}.h-72{height:18rem}.h-8{height:2rem}.h-96{height:24rem}.h-\[400px\]{height:400px}.h-full{height:100%}.h-0{height:0px}.h-1{height:0.25rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-24{height:6rem}.h-32{height:8rem}.h-52{height:13rem}.h-7{height:1.75rem}.h-\[40\%\]{height:40%}.h-\[50\%\]{height:50%}.h-\[500px\]{height:500px}.h-\[60\%\]{height:60%}.h-\[600px\]{height:600px}.h-\[640px\]{height:640px}.h-\[65\%\]{height:65%}.h-\[75\%\]{height:75%}.h-\[85\%\]{height:85%}.h-\[90\%\]{height:90%}.h-px{height:1px}.max-h-\[300px\]{max-height:300px}.w-10{width:2.5rem}.w-16{width:4rem}.w-2{width:0.5rem}.w-72{width:18rem}.w-8{width:2rem}.w-96{width:24rem}.w-\[89\%\]{width:89%}.w-auto{width:auto}.w-full{width:100%}.w-1\.5{width:0.375rem}.w-1\/2{width:50%}.w-12{width:3rem}.w-14{width:3.5rem}.w-32{width:8rem}.w-\[320px\]{width:320px}.w-\[500px\]{width:500px}.w-\[600px\]{width:600px}.w-\[85\%\]{width:85%}.max-w-7xl{max-width:80rem}.max-w-lg{max-width:32rem}.max-w-xl{max-width:36rem}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-5xl{max-width:64rem}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-1{--tw-rotate:1deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse-slow{animation:pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-16{gap:4rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-1{gap:0.25rem}.gap-12{gap:3rem}.gap-2{gap:0.5rem}.gap-20{gap:5rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-x-12{column-gap:3rem}.gap-y-8{row-gap:2rem}.space-x-1 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.25rem * var(--tw-space-x-reverse));margin-left:calc(0.25rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-x-4 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1rem * var(--tw-space-x-reverse));margin-left:calc(1rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-6 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1.5rem * var(--tw-space-x-reverse));margin-left:calc(1.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[1\.8rem\]{border-radius:1.8rem}.rounded-\[2\.2rem\]{border-radius:2.2rem}.rounded-\[2\.5rem\]{border-radius:2.5rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-\[3rem\]{border-radius:3rem}.rounded-b-\[3rem\]{border-bottom-right-radius:3rem;border-bottom-left-radius:3rem}.rounded-b-xl{border-bottom-right-radius:0.75rem;border-bottom-left-radius:0.75rem}.rounded-t-sm{border-top-left-radius:0.125rem;border-top-right-radius:0.125rem}.rounded-bl-2xl{border-bottom-left-radius:1rem}.rounded-tr-2xl{border-top-right-radius:1rem}.border{border-width:1px}.border-4{border-width:4px}.border-\[8px\]{border-width:8px}.border-y{border-top-width:1px;border-bottom-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-none{border-style:none}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-700\/50{border-color:rgb(51 65 85 / 0.5)}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-white\/50{border-color:rgb(255 255 255 / 0.5)}.border-white\/60{border-color:rgb(255 255 255 / 0.6)}.border-green-200{--tw-border-opacity:1;border-color:rgb(187 247 208 / var(--tw-border-opacity, 1))}.border-purple-500{--tw-border-opacity:1;border-color:rgb(168 85 247 / var(--tw-border-opacity, 1))}.border-purple-500\/30{border-color:rgb(168 85 247 / 0.3)}.border-slate-200\/50{border-color:rgb(226 232 240 / 0.5)}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-slate-900{--tw-border-opacity:1;border-color:rgb(15 23 42 / var(--tw-border-opacity, 1))}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/30{border-color:rgb(255 255 255 / 0.3)}.border-white\/5{border-color:rgb(255 255 255 / 0.05)}.border-white\/40{border-color:rgb(255 255 255 / 0.4)}.border-transparent{border-color:transparent}.border-t-transparent{border-top-color:transparent}.bg-blue-300{--tw-bg-opacity:1;background-color:rgb(147 197 253 / var(--tw-bg-opacity, 1))}.bg-brand-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-brand-500{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.bg-brand-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-pink-200{--tw-bg-opacity:1;background-color:rgb(251 207 232 / var(--tw-bg-opacity, 1))}.bg-purple-300{--tw-bg-opacity:1;background-color:rgb(216 180 254 / var(--tw-bg-opacity, 1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-white\/40{background-color:rgb(255 255 255 / 0.4)}.bg-white\/50{background-color:rgb(255 255 255 / 0.5)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.bg-blue-500\/20{background-color:rgb(59 130 246 / 0.2)}.bg-blue-600\/20{background-color:rgb(37 99 235 / 0.2)}.bg-brand-600\/30{background-color:rgb(37 99 235 / 0.3)}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-green-100{--tw-bg-opacity:1;background-color:rgb(220 252 231 / var(--tw-bg-opacity, 1))}.bg-green-500\/10{background-color:rgb(34 197 94 / 0.1)}.bg-orange-100{--tw-bg-opacity:1;background-color:rgb(255 237 213 / var(--tw-bg-opacity, 1))}.bg-orange-500{--tw-bg-opacity:1;background-color:rgb(249 115 22 / var(--tw-bg-opacity, 1))}.bg-orange-500\/20{background-color:rgb(249 115 22 / 0.2)}.bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255 / var(--tw-bg-opacity, 1))}.bg-purple-50{--tw-bg-opacity:1;background-color:rgb(250 245 255 / var(--tw-bg-opacity, 1))}.bg-purple-500{--tw-bg-opacity:1;background-color:rgb(168 85 247 / var(--tw-bg-opacity, 1))}.bg-purple-500\/10{background-color:rgb(168 85 247 / 0.1)}.bg-purple-500\/20{background-color:rgb(168 85 247 / 0.2)}.bg-purple-600\/20{background-color:rgb(147 51 234 / 0.2)}.bg-purple-600\/30{background-color:rgb(147 51 234 / 0.3)}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.bg-slate-100\/50{background-color:rgb(241 245 249 / 0.5)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-800\/50{background-color:rgb(30 41 59 / 0.5)}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/30{background-color:rgb(255 255 255 / 0.3)}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-yellow-100{--tw-bg-opacity:1;background-color:rgb(254 249 195 / var(--tw-bg-opacity, 1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.bg-\[url\(\'https\:\/\/grainy-gradients\.vercel\.app\/noise\.svg\'\)\]{background-image:url('https://grainy-gradients.vercel.app/noise.svg')}.from-blue-600{--tw-gradient-from:#2563eb var(--tw-gradient-from-position);--tw-gradient-to:rgb(37 99 235 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-brand-600{--tw-gradient-from:#2563eb var(--tw-gradient-from-position);--tw-gradient-to:rgb(37 99 235 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-blue-50{--tw-gradient-from:#eff6ff var(--tw-gradient-from-position);--tw-gradient-to:rgb(239 246 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-blue-500{--tw-gradient-from:#3b82f6 var(--tw-gradient-from-position);--tw-gradient-to:rgb(59 130 246 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-brand-500{--tw-gradient-from:#3b82f6 var(--tw-gradient-from-position);--tw-gradient-to:rgb(59 130 246 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-500{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-pink-500{--tw-gradient-from:#ec4899 var(--tw-gradient-from-position);--tw-gradient-to:rgb(236 72 153 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-transparent{--tw-gradient-from:transparent var(--tw-gradient-from-position);--tw-gradient-to:rgb(0 0 0 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-purple-500{--tw-gradient-to:rgb(168 85 247 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #a855f7 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-purple-600{--tw-gradient-to:rgb(147 51 234 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #9333ea var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-slate-700{--tw-gradient-to:rgb(51 65 85 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #334155 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-white{--tw-gradient-to:rgb(255 255 255 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fff var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-indigo-600{--tw-gradient-to:#4f46e5 var(--tw-gradient-to-position)}.to-purple-600{--tw-gradient-to:#9333ea var(--tw-gradient-to-position)}.to-brand-500{--tw-gradient-to:#3b82f6 var(--tw-gradient-to-position)}.to-pink-600{--tw-gradient-to:#db2777 var(--tw-gradient-to-position)}.to-purple-50{--tw-gradient-to:#faf5ff var(--tw-gradient-to-position)}.to-rose-600{--tw-gradient-to:#e11d48 var(--tw-gradient-to-position)}.to-teal-600{--tw-gradient-to:#0d9488 var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.object-contain{object-fit:contain}.p-0\.5{padding:0.125rem}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-1{padding:0.25rem}.p-10{padding:2.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-5{padding:1.25rem}.p-8{padding:2rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-20{padding-bottom:5rem}.pb-6{padding-bottom:1.5rem}.pt-2{padding-top:0.5rem}.pt-32{padding-top:8rem}.pb-10{padding-bottom:2.5rem}.pt-16{padding-top:4rem}.pt-8{padding-top:2rem}.text-left{text-align:left}.text-center{text-align:center}.font-sans{font-family:"Plus Jakarta Sans", sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-5xl{font-size:3rem;line-height:1}.text-\[10px\]{font-size:10px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[1\.1\]{line-height:1.1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-widest{letter-spacing:0.1em}.tracking-\[0\.2em\]{letter-spacing:0.2em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-brand-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-green-500{--tw-text-opacity:1;color:rgb(34 197 94 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-yellow-400{--tw-text-opacity:1;color:rgb(250 204 21 / var(--tw-text-opacity, 1))}.text-yellow-500{--tw-text-opacity:1;color:rgb(234 179 8 / var(--tw-text-opacity, 1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-brand-500{--tw-text-opacity:1;color:rgb(59 130 246 / var(--tw-text-opacity, 1))}.text-brand-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-green-600{--tw-text-opacity:1;color:rgb(22 163 74 / var(--tw-text-opacity, 1))}.text-orange-400{--tw-text-opacity:1;color:rgb(251 146 60 / var(--tw-text-opacity, 1))}.text-orange-500{--tw-text-opacity:1;color:rgb(249 115 22 / var(--tw-text-opacity, 1))}.text-orange-600{--tw-text-opacity:1;color:rgb(234 88 12 / var(--tw-text-opacity, 1))}.text-purple-300{--tw-text-opacity:1;color:rgb(216 180 254 / var(--tw-text-opacity, 1))}.text-purple-400{--tw-text-opacity:1;color:rgb(192 132 252 / var(--tw-text-opacity, 1))}.text-purple-500{--tw-text-opacity:1;color:rgb(168 85 247 / var(--tw-text-opacity, 1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-yellow-600{--tw-text-opacity:1;color:rgb(202 138 4 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-slate-500::placeholder{--tw-placeholder-opacity:1;color:rgb(100 116 139 / var(--tw-placeholder-opacity, 1))}.opacity-20{opacity:0.2}.opacity-75{opacity:0.75}.opacity-10{opacity:0.1}.opacity-30{opacity:0.3}.opacity-40{opacity:0.4}.opacity-60{opacity:0.6}.opacity-70{opacity:0.7}.opacity-80{opacity:0.8}.mix-blend-multiply{mix-blend-mode:multiply}.mix-blend-screen{mix-blend-mode:screen}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-glow{--tw-shadow:0 0 20px rgba(59, 130, 246, 0.5);--tw-shadow-colored:0 0 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_20px_rgba\(16\2c 185\2c 129\2c 0\.3\)\]{--tw-shadow:0 0 20px rgba(16,185,129,0.3);--tw-shadow-colored:0 0 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_20px_rgba\(168\2c 85\2c 247\2c 0\.3\)\]{--tw-shadow:0 0 20px rgba(168,85,247,0.3);--tw-shadow-colored:0 0 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_20px_rgba\(249\2c 115\2c 22\2c 0\.3\)\]{--tw-shadow:0 0 20px rgba(249,115,22,0.3);--tw-shadow-colored:0 0 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_20px_rgba\(59\2c 130\2c 246\2c 0\.3\)\]{--tw-shadow:0 0 20px rgba(59,130,246,0.3);--tw-shadow-colored:0 0 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_20px_50px_rgba\(8\2c _112\2c _184\2c _0\.1\)\]{--tw-shadow:0 20px 50px rgba(8, 112, 184, 0.1);--tw-shadow-colored:0 20px 50px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-brand-500\/30{--tw-shadow-color:rgb(59 130 246 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.shadow-blue-500\/20{--tw-shadow-color:rgb(59 130 246 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-brand-900\/50{--tw-shadow-color:rgb(30 58 138 / 0.5);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-500\/20{--tw-shadow-color:rgb(16 185 129 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-pink-500\/20{--tw-shadow-color:rgb(236 72 153 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-purple-900\/50{--tw-shadow-color:rgb(88 28 135 / 0.5);--tw-shadow:var(--tw-shadow-colored)}.blur-3xl{--tw-blur:blur(64px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.blur{--tw-blur:blur(8px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.blur-\[100px\]{--tw-blur:blur(100px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.blur-\[120px\]{--tw-blur:blur(120px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.grayscale{--tw-grayscale:grayscale(100%);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.delay-100{transition-delay:100ms}.delay-150{transition-delay:150ms}.delay-200{transition-delay:200ms}.delay-300{transition-delay:300ms}.delay-75{transition-delay:75ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.duration-700{transition-duration:700ms}.selection\:text-brand-900 *::selection{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.selection\:text-brand-900::selection{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.hover\:-translate-y-0\.5:hover{--tw-translate-y:-0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:-translate-y-1:hover{--tw-translate-y:-0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:rotate-0:hover{--tw-rotate:0deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-\[1\.02\]:hover{--tw-scale-x:1.02;--tw-scale-y:1.02;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-slate-200:hover{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.hover\:border-emerald-500\/30:hover{border-color:rgb(16 185 129 / 0.3)}.hover\:border-pink-500\/30:hover{border-color:rgb(236 72 153 / 0.3)}.hover\:border-purple-500\/30:hover{border-color:rgb(168 85 247 / 0.3)}.hover\:border-slate-300:hover{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.hover\:bg-brand-50:hover{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:bg-brand-600:hover{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/10:hover{background-color:rgb(255 255 255 / 0.1)}.hover\:bg-white\/5:hover{background-color:rgb(255 255 255 / 0.05)}.hover\:from-blue-500:hover{--tw-gradient-from:#3b82f6 var(--tw-gradient-from-position);--tw-gradient-to:rgb(59 130 246 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-brand-700:hover{--tw-gradient-from:#1d4ed8 var(--tw-gradient-from-position);--tw-gradient-to:rgb(29 78 216 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-purple-500:hover{--tw-gradient-to:#a855f7 var(--tw-gradient-to-position)}.hover\:to-purple-700:hover{--tw-gradient-to:#7e22ce var(--tw-gradient-to-position)}.hover\:pl-2:hover{padding-left:0.5rem}.hover\:text-brand-600:hover{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:opacity-100:hover{opacity:1}.hover\:shadow-xl:hover{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-brand-500\/50:hover{--tw-shadow-color:rgb(59 130 246 / 0.5);--tw-shadow:var(--tw-shadow-colored)}.hover\:grayscale-0:hover{--tw-grayscale:grayscale(0);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-purple-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(168 85 247 / var(--tw-ring-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:h-full{height:100%}.group:hover .group-hover\:rotate-0{--tw-rotate:0deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(360deg)}}.group:hover .group-hover\:animate-spin{animation:spin 1s linear infinite}.group:hover .group-hover\:bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:bg-brand-500{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:bg-brand-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:bg-orange-500{--tw-bg-opacity:1;background-color:rgb(249 115 22 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:bg-purple-500{--tw-bg-opacity:1;background-color:rgb(168 85 247 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:bg-purple-600{--tw-bg-opacity:1;background-color:rgb(147 51 234 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:text-brand-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-pink-400{--tw-text-opacity:1;color:rgb(244 114 182 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:opacity-60{opacity:0.6}@media (min-width: 640px){.sm\:flex{display:flex}.sm\:flex-row{flex-direction:row}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}@media (min-width: 768px){.md\:mt-0{margin-top:0px}.md\:block{display:block}.md\:flex{display:flex}.md\:hidden{display:none}.md\:h-\[450px\]{height:450px}.md\:w-64{width:16rem}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:text-5xl{font-size:3rem;line-height:1}.md\:text-6xl{font-size:3.75rem;line-height:1}.md\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 1024px){.lg\:order-1{order:1}.lg\:order-2{order:2}.lg\:mx-0{margin-left:0px;margin-right:0px}.lg\:w-1\/2{width:50%}.lg\:max-w-full{max-width:100%}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:justify-start{justify-content:flex-start}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:pb-32{padding-bottom:8rem}.lg\:pt-44{padding-top:11rem}.lg\:text-left{text-align:left}.lg\:text-7xl{font-size:4.5rem;line-height:1}}</style></head>
+<body class="font-sans text-slate-800 antialiased selection:bg-brand-200 selection:text-brand-900">
+
+    <!-- Background Elements -->
+    <div class="mesh-bg"></div>
+    <div class="fixed top-20 left-20 w-72 h-72 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float z-[-1]"></div>
+    <div class="fixed top-40 right-20 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float-delayed z-[-1]"></div>
+    <div class="fixed -bottom-8 left-1/3 w-96 h-96 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float z-[-1]"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300 border-b border-white/20 border-white/40 bg-white/80 backdrop-blur-md shadow-lg" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer group" onclick="window.scrollTo(0,0)">
+                    <!-- Oasys Logo from Drive (Converted for Direct View) -->
+                    <img src="../assets/oasys-logo.png" alt="Oasys Logo" class="h-10 w-auto object-contain transition group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" style="display: none;">
+
+                    <!-- Fallback Logo if Image Fails -->
+                    <div class="hidden w-10 h-10 bg-gradient-to-br from-brand-600 to-indigo-600 rounded-xl items-center justify-center text-white font-bold text-xl shadow-glow" style="display: flex;">
+                        O
+                    </div>
+
+                    <div>
+                        <span class="font-bold text-2xl text-slate-900 tracking-tight">OASYS</span>
+                        <span class="block text-[10px] text-slate-500 font-semibold uppercase tracking-widest -mt-1 group-hover:text-brand-600 transition">Edutech Indonesia</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-1 bg-white/40 p-1.5 rounded-full border border-white/60 backdrop-blur-sm">
+                    <a href="#beranda" class="px-5 py-2 rounded-full text-sm font-semibold text-slate-600 hover:text-brand-600 hover:bg-white transition-all">Beranda</a>
+                    <a href="#fitur" class="px-5 py-2 rounded-full text-sm font-semibold text-slate-600 hover:text-brand-600 hover:bg-white transition-all">Fitur</a>
+                    <a href="#ai-demo" class="px-5 py-2 rounded-full text-sm font-semibold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 hover:text-brand-600 hover:bg-white transition-all"><i class="fas fa-sparkles text-yellow-400 mr-1"></i> AI Intelligence</a>
+                    <a href="#mobile" class="px-5 py-2 rounded-full text-sm font-semibold text-slate-600 hover:text-brand-600 hover:bg-white transition-all">App</a>
+                    <a href="#harga" class="px-5 py-2 rounded-full text-sm font-semibold text-slate-600 hover:text-brand-600 hover:bg-white transition-all">Harga</a>
+                </div>
+
+                <div class="hidden md:flex items-center">
+                    <a href="#kontak" class="bg-slate-900 hover:bg-slate-800 text-white px-6 py-2.5 rounded-xl font-medium transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-slate-700/50">
+                        Hubungi Kami
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg bg-white/50 backdrop-blur text-slate-600 hover:text-brand-600 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-xl border-t border-slate-100 absolute w-full shadow-2xl">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#beranda" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition">Beranda</a>
+                <a href="#fitur" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition">Fitur</a>
+                <a href="#ai-demo" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition"><i class="fas fa-sparkles text-yellow-500 mr-2"></i>AI Intelligence</a>
+                <a href="#mobile" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition">Mobile App</a>
+                <a href="#harga" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition">Harga</a>
+                <a href="#kontak" class="block px-4 py-3 rounded-xl text-base font-bold bg-brand-600 text-white text-center mt-4 shadow-lg">Hubungi Kami</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Text Content -->
+                <div class="text-center lg:text-left animate-float">
+                    <div class="inline-flex items-center px-4 py-2 rounded-full glass border border-blue-200 text-brand-700 text-sm font-bold mb-8 shadow-sm">
+                        <span class="flex h-2 w-2 relative mr-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+                        </span>
+                        Terintegrasi Feeder DIKTI &amp; Merdeka Belajar
+                    </div>
+                    <h1 class="text-5xl lg:text-7xl font-extrabold text-slate-900 leading-[1.1] mb-6 tracking-tight">
+                        Transformasi Digital <br>
+                        <span class="text-gradient">
+                            Kampus Modern
+                        </span>
+                    </h1>
+                    <p class="text-lg text-slate-600 mb-10 leading-relaxed max-w-xl mx-auto lg:mx-0 font-medium">
+                        OASYS adalah solusi Sistem Informasi Akademik (SaaS) yang <strong>estetik dan fungsional</strong>. Kelola data Mahasiswa, Dosen, dan Keuangan dalam satu dashboard terpusat.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-5 justify-center lg:justify-start">
+                        <a href="#harga" class="bg-gradient-to-r from-brand-600 to-indigo-600 text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg shadow-brand-500/30 hover:shadow-brand-500/50 hover:-translate-y-1 transition-all duration-300">
+                            Lihat Penawaran
+                        </a>
+                        <a href="#ai-demo" class="glass text-slate-700 border border-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white hover:border-slate-200 transition-all duration-300 flex items-center justify-center gap-3">
+                            <i class="fas fa-sparkles text-yellow-500"></i> Coba Demo AI
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Dashboard Mockup -->
+                <div class="relative group perspective mx-auto w-full max-w-lg lg:max-w-full">
+                    <!-- Glass Wrapper -->
+                    <div class="relative glass rounded-2xl p-2 shadow-2xl transform rotate-1 group-hover:rotate-0 transition-all duration-500 border border-white/50 bg-white/20">
+                        <!-- Dashboard UI Container -->
+                        <div class="bg-slate-50 rounded-xl overflow-hidden shadow-inner flex h-[400px] md:h-[450px]">
+                            <!-- Sidebar -->
+                            <div class="w-16 md:w-64 bg-slate-900 flex flex-col p-4 hidden sm:flex">
+                                <div class="flex items-center gap-3 mb-8 px-2">
+                                    <!-- Oasys Logo in Dashboard -->
+                                    <img src="https://drive.google.com/uc?export=view&amp;id=1kmh6bnuFM2JCeQmOiicXem3sHHXihpRC" alt="Logo" class="h-8 w-auto object-contain bg-white rounded p-0.5" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" style="display: none;">
+                                    <!-- Fallback for Dashboard -->
+                                    <div class="hidden w-8 h-8 bg-brand-600 rounded flex items-center justify-center text-white font-bold text-xs" style="display: block;">O</div>
+
+                                    <span class="text-white font-bold text-lg hidden md:block">OASYS</span>
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="dash-sidebar-item active">
+                                        <i class="fas fa-home"></i>
+                                        <span class="hidden md:block text-sm font-medium">Dashboard</span>
+                                    </div>
+                                    <div class="dash-sidebar-item">
+                                        <i class="fas fa-user-graduate"></i>
+                                        <span class="hidden md:block text-sm font-medium">Akademik</span>
+                                    </div>
+                                    <div class="dash-sidebar-item">
+                                        <i class="fas fa-chalkboard-teacher"></i>
+                                        <span class="hidden md:block text-sm font-medium">Data Dosen</span>
+                                    </div>
+                                    <div class="dash-sidebar-item">
+                                        <i class="fas fa-wallet"></i>
+                                        <span class="hidden md:block text-sm font-medium">Keuangan</span>
+                                    </div>
+                                    <div class="dash-sidebar-item">
+                                        <i class="fas fa-file-alt"></i>
+                                        <span class="hidden md:block text-sm font-medium">Laporan Feeder</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Main Content -->
+                            <div class="flex-1 flex flex-col bg-slate-50">
+                                <!-- Topbar -->
+                                <div class="h-16 bg-white border-b border-slate-200 flex justify-between items-center px-6">
+                                    <h3 class="font-bold text-slate-700">Dashboard Rektorat</h3>
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 relative">
+                                            <i class="fas fa-bell"></i>
+                                            <div class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></div>
+                                        </div>
+                                        <div class="w-8 h-8 rounded-full bg-brand-100 border border-brand-200"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Scrollable Area -->
+                                <div class="p-6 overflow-hidden relative">
+                                    <!-- Stats Grid -->
+                                    <div class="grid grid-cols-3 gap-4 mb-6">
+                                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                                            <p class="text-xs text-slate-500 mb-1">Total Mahasiswa</p>
+                                            <h4 class="text-xl font-bold text-slate-800">12,450</h4>
+                                            <p class="text-[10px] text-green-500 mt-1"><i class="fas fa-arrow-up"></i> +12% PMB</p>
+                                        </div>
+                                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                                            <p class="text-xs text-slate-500 mb-1">Dosen Aktif</p>
+                                            <h4 class="text-xl font-bold text-slate-800">348</h4>
+                                            <p class="text-[10px] text-slate-400 mt-1">NIDN Terdaftar</p>
+                                        </div>
+                                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                                            <p class="text-xs text-slate-500 mb-1">Pembayaran SPP</p>
+                                            <h4 class="text-xl font-bold text-slate-800">89%</h4>
+                                            <div class="w-full bg-slate-100 h-1.5 rounded-full mt-2">
+                                                <div class="bg-brand-500 h-1.5 rounded-full w-[89%]"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Chart Area Placeholder -->
+                                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 h-40 relative overflow-hidden mb-6">
+                                        <div class="flex justify-between items-center mb-4">
+                                            <h5 class="text-sm font-bold text-slate-700">Statistik Kehadiran</h5>
+                                            <select class="text-xs border-none bg-slate-50 rounded px-2 py-1"><option>Semester Genap</option></select>
+                                        </div>
+                                        <!-- CSS Bar Chart Simulation -->
+                                        <div class="flex items-end justify-between h-24 gap-2 px-2">
+                                            <div class="w-full bg-blue-100 rounded-t-sm h-[40%] relative group"><div class="absolute bottom-0 w-full bg-brand-500 rounded-t-sm h-0 group-hover:h-full transition-all duration-500"></div></div>
+                                            <div class="w-full bg-blue-100 rounded-t-sm h-[60%] relative group"><div class="absolute bottom-0 w-full bg-brand-500 rounded-t-sm h-0 group-hover:h-full transition-all duration-500 delay-75"></div></div>
+                                            <div class="w-full bg-blue-100 rounded-t-sm h-[75%] relative group"><div class="absolute bottom-0 w-full bg-brand-500 rounded-t-sm h-0 group-hover:h-full transition-all duration-500 delay-100"></div></div>
+                                            <div class="w-full bg-blue-100 rounded-t-sm h-[50%] relative group"><div class="absolute bottom-0 w-full bg-brand-500 rounded-t-sm h-0 group-hover:h-full transition-all duration-500 delay-150"></div></div>
+                                            <div class="w-full bg-blue-100 rounded-t-sm h-[85%] relative group"><div class="absolute bottom-0 w-full bg-brand-500 rounded-t-sm h-0 group-hover:h-full transition-all duration-500 delay-200"></div></div>
+                                            <div class="w-full bg-blue-100 rounded-t-sm h-[90%] relative group"><div class="absolute bottom-0 w-full bg-brand-500 rounded-t-sm h-0 group-hover:h-full transition-all duration-500 delay-300"></div></div>
+                                            <div class="w-full bg-blue-100 rounded-t-sm h-[65%] relative group"><div class="absolute bottom-0 w-full bg-brand-500 rounded-t-sm h-0 group-hover:h-full transition-all duration-500 delay-400"></div></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Table Area -->
+                                    <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+                                        <table class="w-full text-left text-[10px] md:text-xs">
+                                            <thead class="bg-slate-50 text-slate-500">
+                                                <tr>
+                                                    <th class="p-3">NIM</th>
+                                                    <th class="p-3">Mahasiswa</th>
+                                                    <th class="p-3">Prodi</th>
+                                                    <th class="p-3">Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="divide-y divide-slate-100">
+                                                <tr>
+                                                    <td class="p-3 text-slate-500">202401</td>
+                                                    <td class="p-3 font-medium">Ahmad Dahlan</td>
+                                                    <td class="p-3">Informatika</td>
+                                                    <td class="p-3"><span class="bg-green-100 text-green-600 px-2 py-0.5 rounded-full text-[10px]">Aktif</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="p-3 text-slate-500">202402</td>
+                                                    <td class="p-3 font-medium">Siti Aminah</td>
+                                                    <td class="p-3">Ekonomi</td>
+                                                    <td class="p-3"><span class="bg-green-100 text-green-600 px-2 py-0.5 rounded-full text-[10px]">Aktif</span></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Glass Card Stats (Overlay) -->
+                        <div class="absolute -bottom-6 -left-6 glass px-5 py-4 rounded-xl shadow-[0_20px_50px_rgba(8,_112,_184,_0.1)] border border-white animate-float-delayed z-20">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-green-500/10 rounded-full flex items-center justify-center text-green-600 border border-green-200">
+                                    <i class="fas fa-check-circle text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wide">Sync Data</p>
+                                    <p class="font-bold text-slate-800 text-lg">Feeder DIKTI</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted By Section -->
+    <section class="py-10 border-y border-white/20 bg-white/30 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-[0.2em] mb-8">Dipercaya oleh Institusi Pendidikan Indonesia</p>
+            <div class="flex flex-wrap justify-center items-center gap-x-12 gap-y-8">
+                <!-- UM Palu (Updated) -->
+                <div class="group relative flex flex-col items-center justify-center gap-2 transition-all duration-500 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 cursor-pointer">
+                    <img src="https://unismuhpalu.ac.id/wp-content/uploads/2025/02/SITE-LOGO-03-1.svg" alt="Logo UM Palu" class="h-16 w-auto object-contain">
+                </div>
+
+                <!-- UIN Antasari -->
+                <div class="group relative transition-all duration-500 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 cursor-pointer">
+                    <img src="https://elearning.unbl.ac.id/pluginfile.php?file=%2F1%2Ftheme_almondb%2Fsliderimageblock19img2%2F1765204865%2FLogo%20UIN%20Antasari%20Banjarmasin.png" alt="Logo UIN Antasari" class="h-16 w-auto object-contain">
+                </div>
+
+                <!-- PIP Makassar -->
+                <div class="group relative transition-all duration-500 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 cursor-pointer">
+                    <img src="https://upload.wikimedia.org/wikipedia/id/8/8f/Logo_PIP_Makassar.png" alt="Logo PIP Makassar" class="h-16 w-auto object-contain">
+                </div>
+
+                <!-- Uniprima -->
+                <div class="group relative transition-all duration-500 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 cursor-pointer">
+                    <img src="https://siakaduniprima.aistech.id/assets/images/logo.png" alt="Logo Uniprima" class="h-16 w-auto object-contain">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gemini AI Features Section -->
+    <section id="ai-demo" class="py-24 relative overflow-hidden bg-slate-900">
+        <!-- AI Background Elements -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-0 right-0 w-full h-full bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10"></div>
+            <div class="absolute -top-40 -right-40 w-[600px] h-[600px] bg-purple-600/20 rounded-full blur-[120px] mix-blend-screen animate-pulse-slow"></div>
+            <div class="absolute -bottom-40 -left-40 w-[600px] h-[600px] bg-blue-600/20 rounded-full blur-[120px] mix-blend-screen animate-pulse-slow" style="animation-delay: 1.5s;"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center px-4 py-2 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-sm font-bold mb-4 backdrop-blur-md">
+                    <i class="fas fa-sparkles text-yellow-400 mr-2"></i> Powered by Gemini AI
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                    OASYS <span class="text-gradient-ai">AI Intelligence</span>
+                </h2>
+                <p class="text-lg text-slate-400 max-w-2xl mx-auto">
+                    Tingkatkan efisiensi akademik dengan kecerdasan buatan. Bantu dosen membuat silabus, analisis performa mahasiswa, hingga asisten virtual 24/7.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <!-- AI Feature List -->
+                <div class="space-y-6">
+                    <div class="glass-dark p-6 rounded-2xl flex gap-5 hover:bg-white/5 transition group cursor-pointer border border-white/5 hover:border-purple-500/30">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-2xl shadow-lg shadow-blue-500/20 group-hover:scale-110 transition">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition">Generator Silabus Kilat</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">Buat deskripsi mata kuliah, capaian pembelajaran (CPMK), dan rencana pertemuan hanya dengan memasukkan nama mata kuliah.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-dark p-6 rounded-2xl flex gap-5 hover:bg-white/5 transition group cursor-pointer border border-white/5 hover:border-pink-500/30">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center text-white text-2xl shadow-lg shadow-pink-500/20 group-hover:scale-110 transition">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-pink-400 transition">Asisten Mahasiswa Virtual</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">Chatbot cerdas yang siap menjawab pertanyaan seputar jadwal, nilai, dan info akademik mahasiswa 24 jam nonstop.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-dark p-6 rounded-2xl flex gap-5 hover:bg-white/5 transition group cursor-pointer border border-white/5 hover:border-emerald-500/30">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white text-2xl shadow-lg shadow-emerald-500/20 group-hover:scale-110 transition">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-emerald-400 transition">Analisis Prediktif Studi</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">Deteksi dini mahasiswa yang berpotensi drop-out atau perlu bimbingan khusus berdasarkan data historis nilai.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Demo Card -->
+                <div class="relative">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 rounded-[2rem] blur opacity-30 animate-pulse"></div>
+                    <div class="relative bg-slate-900/90 backdrop-blur-xl border border-white/10 rounded-[1.8rem] p-8 shadow-2xl">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-bold text-white"><i class="fas fa-robot text-purple-400 mr-2"></i> Coba Generator Silabus</h3>
+                            <span class="text-xs bg-purple-500/20 text-purple-300 px-3 py-1 rounded-full border border-purple-500/30">Live Demo</span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-2">Nama Mata Kuliah</label>
+                                <input type="text" id="courseInput" placeholder="Contoh: Digital Marketing, Hukum Bisnis..." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder-slate-500 transition">
+                            </div>
+
+                            <button onclick="generateSyllabus()" id="generateBtn" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-purple-900/50 flex items-center justify-center gap-2 group">
+                                <i class="fas fa-magic group-hover:animate-spin"></i> Buat Silabus dengan Gemini ✨
+                            </button>
+
+                            <!-- Result Area -->
+                            <div id="resultArea" class="hidden mt-6">
+                                <div class="h-px w-full bg-gradient-to-r from-transparent via-slate-700 to-transparent mb-6"></div>
+                                <div class="bg-slate-800/50 rounded-xl p-5 border border-slate-700/50 max-h-[300px] overflow-y-auto custom-scrollbar">
+                                    <div id="loadingSpinner" class="hidden flex flex-col items-center justify-center py-8">
+                                        <div class="w-10 h-10 border-4 border-purple-500 border-t-transparent rounded-full animate-spin mb-3"></div>
+                                        <p class="text-sm text-slate-400 animate-pulse">Sedang meramu silabus...</p>
+                                    </div>
+                                    <div id="aiOutput" class="text-sm text-slate-300 prose-custom"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Oasys -->
+    <section class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6 tracking-tight">Mengapa Memilih OASYS?</h2>
+                <p class="text-xl text-slate-600 font-medium">Kami memahami tantangan manajemen kampus. Oasys hadir sebagai solusi investasi jangka panjang tanpa beban awal.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="glass-card p-10 rounded-3xl group">
+                    <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center text-brand-600 text-3xl mb-8 group-hover:scale-110 group-hover:bg-brand-600 group-hover:text-white transition-all duration-300 shadow-sm">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4 group-hover:text-brand-600 transition-colors">Tanpa Biaya Instalasi</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Layanan berbasis SaaS. Tidak perlu biaya besar untuk server fisik atau instalasi awal. Cukup berlangganan per semester.
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="glass-card p-10 rounded-3xl group">
+                    <div class="w-16 h-16 bg-purple-50 rounded-2xl flex items-center justify-center text-purple-600 text-3xl mb-8 group-hover:scale-110 group-hover:bg-purple-600 group-hover:text-white transition-all duration-300 shadow-sm">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4 group-hover:text-purple-600 transition-colors">Integrasi Feeder DIKTI</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Pelaporan data ke Pangkalan Data Pendidikan Tinggi menjadi otomatis, akurat, dan meminimalisir kesalahan manusia.
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="glass-card p-10 rounded-3xl group">
+                    <div class="w-16 h-16 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600 text-3xl mb-8 group-hover:scale-110 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-300 shadow-sm">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4 group-hover:text-emerald-600 transition-colors">Support Merdeka Belajar</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Sistem dirancang fleksibel untuk mendukung implementasi kurikulum Merdeka Belajar Kampus Merdeka (MBKM).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="fitur" class="py-24 relative overflow-hidden">
+        <!-- Dark/Gradient Background for contrast -->
+        <div class="absolute inset-0 bg-slate-900 z-0">
+             <div class="absolute top-0 left-0 w-full h-full bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
+             <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-600/30 rounded-full blur-[100px] mix-blend-screen"></div>
+             <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-purple-600/30 rounded-full blur-[100px] mix-blend-screen"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-20">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 text-brand-300 border border-white/10 font-bold tracking-wider uppercase text-xs mb-4 backdrop-blur-sm">Modul Terpadu</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-white mt-2">Fitur Unggulan OASYS</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- Feature: Academic -->
+                <div class="glass-dark p-8 rounded-3xl hover:bg-white/10 transition duration-300 group border border-white/5">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="p-3.5 bg-blue-500/20 rounded-xl text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition-all shadow-[0_0_20px_rgba(59,130,246,0.3)]"><i class="fas fa-graduation-cap text-xl"></i></div>
+                        <h4 class="font-bold text-xl text-white">Akademik</h4>
+                    </div>
+                    <ul class="space-y-4 text-slate-300 text-sm font-medium">
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> KRS &amp; KHS Online</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Jadwal &amp; Presensi</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Import Feeder DIKTI</li>
+                    </ul>
+                </div>
+
+                <!-- Feature: Finance -->
+                <div class="glass-dark p-8 rounded-3xl hover:bg-white/10 transition duration-300 group border border-white/5">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="p-3.5 bg-emerald-500/20 rounded-xl text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)]"><i class="fas fa-wallet text-xl"></i></div>
+                        <h4 class="font-bold text-xl text-white">Keuangan</h4>
+                    </div>
+                    <ul class="space-y-4 text-slate-300 text-sm font-medium">
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Tagihan BPP/UKT</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Virtual Account</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Data Beasiswa</li>
+                    </ul>
+                </div>
+
+                <!-- Feature: Master Data -->
+                <div class="glass-dark p-8 rounded-3xl hover:bg-white/10 transition duration-300 group border border-white/5">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="p-3.5 bg-purple-500/20 rounded-xl text-purple-400 group-hover:bg-purple-500 group-hover:text-white transition-all shadow-[0_0_20px_rgba(168,85,247,0.3)]"><i class="fas fa-database text-xl"></i></div>
+                        <h4 class="font-bold text-xl text-white">Master Data</h4>
+                    </div>
+                    <ul class="space-y-4 text-slate-300 text-sm font-medium">
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span> Data Dosen &amp; Mhs</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span> Kurikulum &amp; Matkul</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span> Tahun Akademik</li>
+                    </ul>
+                </div>
+
+                <!-- Feature: PMB -->
+                <div class="glass-dark p-8 rounded-3xl hover:bg-white/10 transition duration-300 group border border-white/5">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="p-3.5 bg-orange-500/20 rounded-xl text-orange-400 group-hover:bg-orange-500 group-hover:text-white transition-all shadow-[0_0_20px_rgba(249,115,22,0.3)]"><i class="fas fa-user-plus text-xl"></i></div>
+                        <h4 class="font-bold text-xl text-white">PMB (Admission)</h4>
+                    </div>
+                    <ul class="space-y-4 text-slate-300 text-sm font-medium">
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span> Pendaftaran Online</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span> Proses Seleksi</li>
+                        <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span> Pengumuman Lulus</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobile App Section -->
+    <section id="mobile" class="py-24 relative overflow-hidden bg-white">
+        <!-- Soft Background -->
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-purple-50 z-0"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-20">
+
+                <!-- Content (Updated with more features) -->
+                <div class="lg:w-1/2 order-2 lg:order-1">
+                    <h2 class="text-4xl md:text-6xl font-extrabold mb-8 text-slate-900 leading-tight">
+                        OASYS dalam <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-purple-600">Genggaman Anda</span>
+                    </h2>
+                    <p class="text-slate-600 text-lg mb-10 leading-relaxed font-medium">
+                        Aplikasi mobile lengkap yang dirancang presisi. Mahasiswa dan Dosen dapat mengakses seluruh kebutuhan akademik mulai dari absen hingga pengisian KRS hanya dengan satu ketukan.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Feature 1 -->
+                        <div class="glass-card p-5 rounded-2xl flex items-center gap-4 group hover:bg-white hover:border-brand-200">
+                            <div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center text-yellow-600 text-xl group-hover:scale-110 transition">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Jadwal Kuliah</h4>
+                                <p class="text-xs text-slate-500 mt-1">Update &amp; Notifikasi Real-time.</p>
+                            </div>
+                        </div>
+
+                        <!-- Feature 2 -->
+                        <div class="glass-card p-5 rounded-2xl flex items-center gap-4 group hover:bg-white hover:border-brand-200">
+                            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center text-green-600 text-xl group-hover:scale-110 transition">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Monitoring Nilai</h4>
+                                <p class="text-xs text-slate-500 mt-1">Lihat KHS &amp; Transkrip.</p>
+                            </div>
+                        </div>
+
+                        <!-- Feature 3 -->
+                        <div class="glass-card p-5 rounded-2xl flex items-center gap-4 group hover:bg-white hover:border-brand-200">
+                            <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 text-xl group-hover:scale-110 transition">
+                                <i class="fas fa-qrcode"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Presensi QR</h4>
+                                <p class="text-xs text-slate-500 mt-1">Scan QR untuk Kehadiran.</p>
+                            </div>
+                        </div>
+
+                        <!-- Feature 4 -->
+                        <div class="glass-card p-5 rounded-2xl flex items-center gap-4 group hover:bg-white hover:border-brand-200">
+                            <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 text-xl group-hover:scale-110 transition">
+                                <i class="fas fa-edit"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">KRS Online</h4>
+                                <p class="text-xs text-slate-500 mt-1">Kontrak Matkul via HP.</p>
+                            </div>
+                        </div>
+
+                        <!-- Feature 5 -->
+                        <div class="glass-card p-5 rounded-2xl flex items-center gap-4 group hover:bg-white hover:border-brand-200">
+                            <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center text-red-600 text-xl group-hover:scale-110 transition">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Info Tagihan</h4>
+                                <p class="text-xs text-slate-500 mt-1">Reminder Pembayaran UKT.</p>
+                            </div>
+                        </div>
+
+                        <!-- Feature 6 -->
+                        <div class="glass-card p-5 rounded-2xl flex items-center gap-4 group hover:bg-white hover:border-brand-200">
+                            <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center text-orange-600 text-xl group-hover:scale-110 transition">
+                                <i class="fas fa-newspaper"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Berita Kampus</h4>
+                                <p class="text-xs text-slate-500 mt-1">Pengumuman Akademik.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phone Mockup (Updated with more icons) -->
+                <div class="lg:w-1/2 order-1 lg:order-2 flex justify-center perspective-1000">
+                    <div class="relative w-[320px] h-[640px] bg-slate-900 rounded-[3rem] shadow-2xl border-[8px] border-slate-900 transform rotate-y-12 rotate-z-3 hover:rotate-0 transition-all duration-700">
+                        <!-- Screen -->
+                        <div class="w-full h-full bg-white rounded-[2.5rem] overflow-hidden relative">
+                            <!-- Notch -->
+                            <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-7 bg-slate-900 rounded-b-xl z-20"></div>
+
+                            <!-- App UI Simulation -->
+                            <div class="bg-gradient-to-br from-brand-600 to-purple-600 h-52 p-8 pt-16 text-white relative rounded-b-[3rem]">
+                                <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-10 -mt-10"></div>
+                                <div class="flex justify-between items-start mb-6">
+                                    <div>
+                                        <p class="text-sm font-medium opacity-80">Selamat Pagi,</p>
+                                        <h3 class="text-2xl font-bold mt-1">Rizky Febian</h3>
+                                        <p class="text-xs opacity-70 mt-1">202401015 - Teknik Informatika</p>
+                                    </div>
+                                    <div class="w-10 h-10 rounded-full bg-white/20 border border-white/30 backdrop-blur-sm overflow-hidden">
+                                        <img src="https://ui-avatars.com/api/?name=Rizky+Febian&amp;background=random" alt="User">
+                                    </div>
+                                </div>
+
+                                <!-- IPK Summary Card -->
+                                <div class="bg-white/90 backdrop-blur-md shadow-lg rounded-2xl p-5 border border-slate-100 text-slate-800 mx-auto w-full absolute -bottom-10 left-0 right-0 w-[85%] mx-auto">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">IPK Semester 5</p>
+                                        <span class="bg-green-100 text-green-600 text-[10px] px-2 py-0.5 rounded font-bold">Aktif</span>
+                                    </div>
+                                    <div class="flex items-end gap-2">
+                                        <p class="text-4xl font-extrabold text-brand-600">3.85</p>
+                                        <p class="text-xs text-green-500 font-bold mb-2"><i class="fas fa-arrow-up"></i> SKS: 124</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Menu Grid Inside Phone -->
+                            <div class="px-6 mt-16 pb-10 relative z-10 h-full overflow-y-auto">
+                                <h4 class="font-bold text-slate-700 mb-4 text-sm">Menu Utama</h4>
+                                <div class="grid grid-cols-3 gap-3">
+                                    <!-- Icon 1 -->
+                                    <div class="bg-slate-50 p-3 rounded-2xl flex flex-col items-center justify-center gap-2 aspect-square hover:bg-brand-50 hover:text-brand-600 transition cursor-pointer group shadow-sm">
+                                        <i class="fas fa-calendar-day text-xl text-brand-500"></i>
+                                        <p class="text-[10px] font-bold text-slate-700 group-hover:text-brand-600">Jadwal</p>
+                                    </div>
+                                    <!-- Icon 2 -->
+                                    <div class="bg-slate-50 p-3 rounded-2xl flex flex-col items-center justify-center gap-2 aspect-square hover:bg-brand-50 hover:text-brand-600 transition cursor-pointer group shadow-sm">
+                                        <i class="fas fa-qrcode text-xl text-blue-500"></i>
+                                        <p class="text-[10px] font-bold text-slate-700 group-hover:text-brand-600">Absen</p>
+                                    </div>
+                                    <!-- Icon 3 -->
+                                    <div class="bg-slate-50 p-3 rounded-2xl flex flex-col items-center justify-center gap-2 aspect-square hover:bg-brand-50 hover:text-brand-600 transition cursor-pointer group shadow-sm">
+                                        <i class="fas fa-file-invoice-dollar text-xl text-green-500"></i>
+                                        <p class="text-[10px] font-bold text-slate-700 group-hover:text-brand-600">Keuangan</p>
+                                    </div>
+                                    <!-- Icon 4 -->
+                                    <div class="bg-slate-50 p-3 rounded-2xl flex flex-col items-center justify-center gap-2 aspect-square hover:bg-brand-50 hover:text-brand-600 transition cursor-pointer group shadow-sm">
+                                        <i class="fas fa-book-open text-xl text-purple-500"></i>
+                                        <p class="text-[10px] font-bold text-slate-700 group-hover:text-brand-600">KHS</p>
+                                    </div>
+                                    <!-- Icon 5 -->
+                                    <div class="bg-slate-50 p-3 rounded-2xl flex flex-col items-center justify-center gap-2 aspect-square hover:bg-brand-50 hover:text-brand-600 transition cursor-pointer group shadow-sm">
+                                        <i class="fas fa-edit text-xl text-orange-500"></i>
+                                        <p class="text-[10px] font-bold text-slate-700 group-hover:text-brand-600">KRS</p>
+                                    </div>
+                                    <!-- Icon 6 -->
+                                    <div class="bg-slate-50 p-3 rounded-2xl flex flex-col items-center justify-center gap-2 aspect-square hover:bg-brand-50 hover:text-brand-600 transition cursor-pointer group shadow-sm">
+                                        <i class="fas fa-user text-xl text-slate-500"></i>
+                                        <p class="text-[10px] font-bold text-slate-700 group-hover:text-brand-600">Profil</p>
+                                    </div>
+                                </div>
+
+                                <div class="mt-6">
+                                    <h4 class="font-bold text-slate-700 mb-3 text-sm">Jadwal Hari Ini</h4>
+                                    <div class="bg-slate-50 rounded-xl p-3 flex gap-3 items-center shadow-sm border border-slate-100">
+                                        <div class="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center text-red-500 font-bold text-xs">
+                                            08:00
+                                        </div>
+                                        <div>
+                                            <p class="text-xs font-bold text-slate-800">Pemrograman Web</p>
+                                            <p class="text-[10px] text-slate-500">Lab Komputer 1 • Dosen A</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="harga" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4">Paket Penawaran</h2>
+                <p class="text-xl text-slate-600 font-medium">Pilih solusi terbaik untuk kebutuhan digital kampus Anda.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+
+                <!-- Website Package -->
+                <div class="glass-card p-1 rounded-[2rem] hover:scale-[1.02] transition duration-500">
+                    <div class="bg-white/50 backdrop-blur-sm rounded-[1.8rem] p-10 h-full flex flex-col">
+                        <div class="mb-8">
+                            <span class="bg-slate-100 text-slate-600 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">Web Profile</span>
+                            <h3 class="text-2xl font-bold text-slate-800 mt-4 mb-2">Website Kampus</h3>
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-5xl font-extrabold text-slate-900">10,5</span>
+                                <span class="text-xl font-bold text-slate-500">Jt / One-time</span>
+                            </div>
+                            <p class="text-sm text-slate-500 mt-2 font-medium bg-slate-100/50 inline-block px-3 py-1 rounded-lg border border-slate-200/50">*Maintenance Rp 6jt/Tahun</p>
+                        </div>
+
+                        <ul class="space-y-4 mb-10 flex-grow">
+                            <li class="flex items-center text-slate-700 font-medium"><i class="fas fa-check-circle text-brand-500 mr-3 text-lg"></i> Pengembangan Website</li>
+                            <li class="flex items-center text-slate-700 font-medium"><i class="fas fa-check-circle text-brand-500 mr-3 text-lg"></i> Deployment &amp; Migrasi</li>
+                            <li class="flex items-center text-slate-700 font-medium"><i class="fas fa-check-circle text-brand-500 mr-3 text-lg"></i> SEO Optimized</li>
+                            <li class="flex items-center text-slate-700 font-medium"><i class="fas fa-check-circle text-brand-500 mr-3 text-lg"></i> Content Management</li>
+                        </ul>
+
+                        <a href="https://wa.me/6285399055225" class="w-full block text-center bg-white border border-slate-200 text-slate-800 font-bold py-4 rounded-xl hover:bg-slate-50 hover:border-slate-300 transition shadow-sm">
+                            Konsultasi Website
+                        </a>
+                    </div>
+                </div>
+
+                <!-- System Package (Highlighted) -->
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-brand-500 to-purple-600 rounded-[2.2rem] blur opacity-40 group-hover:opacity-60 transition duration-500"></div>
+                    <div class="relative glass rounded-[2rem] p-1 h-full">
+                        <div class="absolute top-0 right-0 bg-gradient-to-r from-brand-600 to-purple-600 text-white text-xs font-bold px-6 py-2 rounded-bl-2xl rounded-tr-2xl shadow-lg z-10">RECOMMENDED</div>
+
+                        <div class="bg-white/80 backdrop-blur-md rounded-[1.8rem] p-10 h-full flex flex-col border border-white/50">
+                            <div class="mb-8">
+                                <span class="bg-brand-100 text-brand-700 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">SaaS Solution</span>
+                                <h3 class="text-2xl font-bold text-brand-600 mt-4 mb-2">OASYS Full Modul</h3>
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-5xl font-extrabold text-slate-900">29,9</span>
+                                    <span class="text-xl font-bold text-slate-500">Jt / Semester</span>
+                                </div>
+                                <p class="text-sm text-slate-500 mt-2 font-medium">Solusi All-in-One Operasional Kampus</p>
+                            </div>
+
+                            <ul class="space-y-4 mb-10 flex-grow">
+                                <li class="flex items-center text-slate-700 font-medium"><i class="fas fa-check-circle text-brand-500 mr-3 text-lg"></i> <strong>Semua Modul</strong> (Akademik, Keu, PMB)</li>
+                                <li class="flex items-center text-slate-700 font-medium"><i class="fas fa-check-circle text-brand-500 mr-3 text-lg"></i> <strong>Mobile App</strong> (Android/iOS)</li>
+                                <li class="flex items-center text-slate-700 font-medium"><i class="fas fa-check-circle text-brand-500 mr-3 text-lg"></i> Domain .ac.id &amp; VPS</li>
+                                <li class="flex items-center text-slate-700 font-medium"><i class="fas fa-check-circle text-brand-500 mr-3 text-lg"></i> Pelatihan &amp; Helpdesk Support</li>
+                                <li class="flex items-center text-slate-700 font-medium"><i class="fas fa-check-circle text-brand-500 mr-3 text-lg"></i> 1000++ User</li>
+                            </ul>
+
+                            <a href="https://wa.me/6285399055225" class="w-full block text-center bg-gradient-to-r from-brand-600 to-purple-600 hover:from-brand-700 hover:to-purple-700 text-white font-bold py-4 rounded-xl transition shadow-lg shadow-brand-500/30 transform active:scale-95">
+                                Pesan Sekarang
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="kontak" class="bg-slate-900 text-slate-300 py-20 border-t border-slate-800 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-500 via-purple-500 to-brand-500"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <!-- Footer Logo -->
+                        <img src="https://drive.google.com/uc?export=view&amp;id=1kmh6bnuFM2JCeQmOiicXem3sHHXihpRC" alt="Oasys Logo" class="h-10 w-auto object-contain bg-slate-800 rounded-lg p-1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" style="display: none;">
+
+                        <div class="hidden w-10 h-10 bg-brand-600 rounded-xl items-center justify-center text-white font-bold shadow-lg shadow-brand-900/50" style="display: flex;">O</div>
+                        <span class="font-bold text-2xl text-white">OASYS</span>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed mb-8">
+                        Oasys Edutech Indonesia. Partner teknologi terpercaya untuk modernisasi sistem akademik perguruan tinggi di Indonesia.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-brand-600 hover:text-white transition-all"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-brand-600 hover:text-white transition-all"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-brand-600 hover:text-white transition-all"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-8 relative inline-block">
+                        Hubungi Kami
+                        <span class="absolute -bottom-2 left-0 w-1/2 h-1 bg-brand-600 rounded-full"></span>
+                    </h4>
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-4 group">
+                            <div class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center text-brand-500 group-hover:bg-brand-500 group-hover:text-white transition"><i class="fas fa-map-marker-alt"></i></div>
+                            <span class="mt-2 text-slate-400">Bandung, Jawa Barat, Indonesia</span>
+                        </li>
+                        <li class="flex items-center gap-4 group">
+                             <div class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center text-brand-500 group-hover:bg-brand-500 group-hover:text-white transition"><i class="fab fa-whatsapp"></i></div>
+                            <a href="https://wa.me/6285399055225" class="hover:text-white transition">+62 853 9905 5225</a>
+                        </li>
+                        <li class="flex items-center gap-4 group">
+                             <div class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center text-brand-500 group-hover:bg-brand-500 group-hover:text-white transition"><i class="fas fa-envelope"></i></div>
+                            <a href="mailto:hi@oasys.id" class="hover:text-white transition">hi@oasys.id</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-8 relative inline-block">
+                        Tautan Cepat
+                         <span class="absolute -bottom-2 left-0 w-1/2 h-1 bg-brand-600 rounded-full"></span>
+                    </h4>
+                    <ul class="space-y-4">
+                        <li><a href="#beranda" class="text-slate-400 hover:text-white hover:pl-2 transition-all block">Beranda</a></li>
+                        <li><a href="#fitur" class="text-slate-400 hover:text-white hover:pl-2 transition-all block">Fitur &amp; Modul</a></li>
+                        <li><a href="#harga" class="text-slate-400 hover:text-white hover:pl-2 transition-all block">Paket Harga</a></li>
+                        <li><a href="#mobile" class="text-slate-400 hover:text-white hover:pl-2 transition-all block">Aplikasi Mobile</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500">
+                <p>© 2024 Oasys Edutech Indonesia. All rights reserved.</p>
+                <div class="mt-4 md:mt-0 space-x-6">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Gemini API Configuration
+        const apiKey = ""; // Diset oleh environment runtime
+
+        async function generateSyllabus() {
+            const courseName = document.getElementById('courseInput').value;
+            const resultArea = document.getElementById('resultArea');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const aiOutput = document.getElementById('aiOutput');
+            const generateBtn = document.getElementById('generateBtn');
+
+            if (!courseName) {
+                alert("Mohon masukkan nama mata kuliah terlebih dahulu.");
+                return;
+            }
+
+            // UI State: Loading
+            resultArea.classList.remove('hidden');
+            loadingSpinner.classList.remove('hidden');
+            loadingSpinner.classList.add('flex');
+            aiOutput.innerHTML = '';
+            generateBtn.disabled = true;
+            generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+
+            const prompt = `Buatkan rancangan silabus singkat untuk mata kuliah universitas: "${courseName}".
+            Format output dalam HTML sederhana (gunakan tag h3, ul, li, p, strong) tanpa tag html/body/head.
+            Struktur yang diinginkan:
+            1. Deskripsi Mata Kuliah (Paragraf singkat & menarik)
+            2. Capaian Pembelajaran (3 poin utama)
+            3. Topik Pertemuan Utama (5 pertemuan kunci)
+            Gunakan Bahasa Indonesia yang formal dan akademis.`;
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{ text: prompt }]
+                        }]
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Gagal menghubungi Gemini API');
+                }
+
+                const data = await response.json();
+                const generatedText = data.candidates[0].content.parts[0].text;
+
+                // UI State: Success
+                loadingSpinner.classList.add('hidden');
+                loadingSpinner.classList.remove('flex');
+
+                // Simple markdown-ish to HTML conversion if needed, but we asked for HTML.
+                // However, Gemini often wraps code in markdown blocks like ```html ... ```
+                let cleanText = generatedText.replace(/```html/g, '').replace(/```/g, '');
+
+                aiOutput.innerHTML = cleanText;
+
+            } catch (error) {
+                console.error('Error:', error);
+                loadingSpinner.classList.add('hidden');
+                aiOutput.innerHTML = `<div class="text-red-400 text-center"><i class="fas fa-exclamation-triangle mb-2"></i><br>Maaf, terjadi kesalahan saat menghubungi AI. Silakan coba lagi.</div>`;
+            } finally {
+                generateBtn.disabled = false;
+                generateBtn.innerHTML = '<i class="fas fa-magic"></i> Buat Silabus dengan Gemini ✨';
+            }
+        }
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('bg-white/80', 'backdrop-blur-md', 'shadow-lg');
+                navbar.classList.remove('border-transparent');
+                navbar.classList.add('border-white/40');
+            } else {
+                navbar.classList.remove('bg-white/80', 'backdrop-blur-md', 'shadow-lg');
+                navbar.classList.add('border-transparent');
+            }
+        });
+    </script>
+
+
+</body></html>
