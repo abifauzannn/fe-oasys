@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import oasysLogo from './assets/oasys-logo.png'
 
 const partners = [
@@ -31,7 +31,8 @@ function App() {
       const dark = document.getElementById('ai-demo')
       if (dark) {
         const rect = dark.getBoundingClientRect()
-        setOverDark(rect.top <= 80 && rect.bottom > 80)
+        const isDark = rect.top <= 80 && rect.bottom > 80
+        setOverDark((prev) => (prev === isDark ? prev : isDark))
       }
     }
     onScroll()
@@ -165,6 +166,21 @@ function App() {
                 <a href="#ai-demo" className="glass text-slate-700 border border-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white hover:border-slate-200 transition-all duration-300 flex items-center justify-center gap-3">
                   <i className="fas fa-sparkles text-yellow-500"></i> Coba Demo AI
                 </a>
+              </div>
+              <div className="mt-10">
+                <p className="text-[11px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">
+                  Dipercaya oleh Institusi Pendidikan Indonesia
+                </p>
+                <div className="flex flex-wrap justify-center lg:justify-start items-center gap-x-8 gap-y-4">
+                  {partners.map((p) => (
+                    <div
+                      key={p.name}
+                      className="group flex items-center justify-center transition-all duration-300 opacity-60 grayscale hover:grayscale-0 hover:opacity-100"
+                    >
+                      <img src={p.src} alt={`Logo ${p.name}`} className="h-8 md:h-10 w-auto object-contain" loading="lazy" />
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -304,40 +320,17 @@ function App() {
             </div>
           </div>
         </div>
-
-        <a href="#trusted-ai" className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-slate-400 hover:text-brand-600 transition">
-          <span className="text-xs font-semibold tracking-widest uppercase">Scroll</span>
-          <i className="fas fa-chevron-down animate-bounce"></i>
-        </a>
       </section>
 
-      <section id="trusted-ai" className="relative z-10 w-full overflow-hidden">
-        <div className="w-full bg-white/70 backdrop-blur-sm border-y border-white/30">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 text-center">
-            <p className="text-xs font-bold text-slate-400 uppercase tracking-[0.2em] mb-10">
-              Dipercaya oleh Institusi Pendidikan Indonesia
-            </p>
-            <div className="flex flex-wrap justify-center items-center gap-x-16 gap-y-10">
-              {partners.map((p) => (
-                <div
-                  key={p.name}
-                  className="group relative flex flex-col items-center justify-center gap-2 transition-all duration-500 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 cursor-pointer"
-                >
-                  <img src={p.src} alt={`Logo ${p.name}`} className="h-16 md:h-20 w-auto object-contain" loading="lazy" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div id="ai-demo" className="relative w-full bg-slate-900 py-24 overflow-hidden">
+      <section id="ai-section" className="relative z-10 min-h-screen w-full flex overflow-hidden">
+        <div id="ai-demo" className="relative min-h-screen w-full flex items-center bg-slate-900 py-24 overflow-hidden">
           <div className="absolute inset-0 z-0 pointer-events-none">
             <div className="absolute top-0 right-0 w-full h-full bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10"></div>
             <div className="absolute -top-40 -right-40 w-[600px] h-[600px] bg-purple-600/20 rounded-full blur-[120px] mix-blend-screen animate-pulse"></div>
             <div className="absolute -bottom-40 -left-40 w-[600px] h-[600px] bg-blue-600/20 rounded-full blur-[120px] mix-blend-screen animate-pulse" style={{ animationDelay: '1.5s' }}></div>
           </div>
 
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
             <div className="text-center mb-16">
               <div className="inline-flex items-center px-4 py-2 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-sm font-bold mb-4 backdrop-blur-md">
                 <i className="fas fa-sparkles text-yellow-400 mr-2"></i> Powered by Gemini AI
@@ -397,9 +390,9 @@ function App() {
                       <input type="text" placeholder="Contoh: Digital Marketing, Hukum Bisnis..." className="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder-slate-500 transition" readOnly />
                     </div>
                     <button className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-purple-900/50 flex items-center justify-center gap-2 group">
-                      <i className="fas fa-magic"></i> Buat Silabus dengan Gemini âœ¨
+                      <i className="fas fa-magic"></i> Buat Silabus dengan Gemini ✨
                     </button>
-                    <p className="text-xs text-slate-500 text-center">Demo UI â€” integrasi AI menyusul.</p>
+                    <p className="text-xs text-slate-500 text-center">Demo UI — integrasi AI menyusul.</p>
                   </div>
                 </div>
               </div>
