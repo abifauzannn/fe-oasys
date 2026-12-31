@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ScrollSmoother } from 'gsap/ScrollSmoother'
 import oasysLogo from './assets/oasys-logo.png'
+import heroImg from './assets/hero.png'
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother)
 
@@ -27,31 +28,67 @@ const partners = [
 
 const products = [
   {
-    name: 'OASYS SIAKAD',
+    name: 'Oasys Campus',
     tag: 'Akademik',
-    icon: 'fa-graduation-cap',
-    color: 'from-blue-500 to-indigo-600',
-    glow: 'bg-blue-500/20',
+    icon: 'fa-university',
     desc: 'Kelola seluruh siklus akademik dari KRS, KHS, presensi, hingga pelaporan Feeder DIKTI dalam satu sistem terintegrasi.',
     points: ['KRS & KHS Online', 'Presensi & Jadwal Kuliah', 'Sinkronisasi Feeder DIKTI'],
   },
   {
-    name: 'OASYS PMB',
+    name: 'Oasys Admission',
     tag: 'Penerimaan',
     icon: 'fa-user-plus',
-    color: 'from-purple-500 to-pink-600',
-    glow: 'bg-purple-500/20',
     desc: 'Digitalisasi proses penerimaan mahasiswa baru mulai dari pendaftaran, seleksi, hingga daftar ulang secara real-time.',
     points: ['Pendaftaran Online', 'Seleksi & Pengumuman', 'Dashboard Calon Mahasiswa'],
   },
   {
-    name: 'OASYS Finance',
-    tag: 'Keuangan',
-    icon: 'fa-wallet',
-    color: 'from-emerald-500 to-teal-600',
-    glow: 'bg-emerald-500/20',
-    desc: 'Pantau tagihan, pembayaran, dan laporan keuangan kampus dengan transparan, akurat, dan mudah direkonsiliasi.',
-    points: ['Tagihan BPP/UKT', 'Virtual Account & Payment', 'Laporan Keuangan Real-time'],
+    name: 'Oasys School',
+    tag: 'Sekolah',
+    icon: 'fa-school',
+    desc: 'Solusi manajemen pembelajaran untuk jenjang sekolah, lengkap dengan data siswa, jadwal, nilai, dan rapor digital.',
+    points: ['Data Siswa & Kelas', 'Nilai & Rapor Digital', 'Monitoring Kehadiran'],
+  },
+  {
+    name: 'Oasys Mobile',
+    tag: 'Mobile App',
+    icon: 'fa-mobile-screen-button',
+    desc: 'Akses layanan kampus langsung dari genggaman untuk mahasiswa, dosen, dan orang tua dengan pengalaman yang praktis.',
+    points: ['Jadwal & Nilai Real-time', 'Notifikasi Akademik', 'Akses Multi-Peran'],
+  },
+  {
+    name: 'Oasys Empora',
+    tag: 'Portal',
+    icon: 'fa-store',
+    desc: 'Portal terpadu untuk layanan dan transaksi kampus, menghadirkan pengelolaan yang transparan dan mudah diakses.',
+    points: ['Layanan Terpusat', 'Transaksi & Tagihan', 'Laporan Real-time'],
+  },
+  {
+    name: 'Brainys',
+    tag: 'AI Intelligence',
+    icon: 'fa-brain',
+    desc: 'Asisten kecerdasan buatan yang membantu menyusun silabus, menjawab pertanyaan akademik, dan menganalisis performa belajar.',
+    points: ['Generator Silabus Kilat', 'Asisten Virtual 24/7', 'Analisis Prediktif Studi'],
+  },
+  {
+    name: 'Oasys Student Affairs',
+    tag: 'Kemahasiswaan',
+    icon: 'fa-users',
+    desc: 'Pantau kegiatan, organisasi, beasiswa, dan layanan konseling mahasiswa dalam satu basis data yang tertata.',
+    points: ['Kegiatan & UKM', 'Beasiswa & Bantuan', 'Layanan Konseling'],
+  },
+  {
+    name: 'Oasys Sign',
+    tag: 'Tanda Tangan',
+    icon: 'fa-file-signature',
+    desc: 'Percepat penandatanganan dokumen akademik dan administrasi secara digital dengan jejak audit yang jelas.',
+    points: ['Tanda Tangan Digital', 'Verifikasi Dokumen', 'Arsip & Jejak Audit'],
+  },
+  {
+    name: 'Oasys Tracer Study',
+    tag: 'Alumni',
+    icon: 'fa-chart-line',
+    desc: 'Kumpulkan masukan alumni dan pantau penyerapan kerja untuk mendukung evaluasi mutu dan akreditasi institusi.',
+    points: ['Survei Alumni Online', 'Data Penyerapan Kerja', 'Laporan Evaluasi Mutu'],
   },
 ]
 
@@ -90,30 +127,24 @@ function App() {
       }),
     )
 
-    const productCtx = gsap.context(() => {
-      const track = document.querySelector<HTMLElement>('.products-track')
+    const productMm = gsap.matchMedia()
+    productMm.add('(min-width: 1024px)', () => {
+      const info = document.querySelector<HTMLElement>('#produk-info')
       const section = document.querySelector<HTMLElement>('#produk')
-      if (!track || !section) return
-      const getDistance = () => Math.max(0, track.scrollWidth - window.innerWidth)
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: () => `+=${getDistance()}`,
-          pin: true,
-          scrub: 1,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
+      if (!info || !section) return
+      ScrollTrigger.create({
+        trigger: section,
+        start: 'top top',
+        end: 'bottom bottom',
+        pin: info,
+        pinSpacing: false,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
       })
-      tl.to(track, { x: () => -getDistance(), ease: 'none' }, 0)
-      tl.fromTo('.produk-parallax-bg', { xPercent: -10 }, { xPercent: 10, ease: 'none' }, 0)
-      tl.fromTo('.produk-parallax-fg', { x: -90 }, { x: 90, ease: 'none' }, 0)
-      tl.fromTo('.produk-parallax-num', { x: 140 }, { x: -40, ease: 'none' }, 0)
-    }, '#produk')
+    })
 
     return () => {
-      productCtx.revert()
+      productMm.revert()
       darkTriggers.forEach((t) => t.kill())
       smoother.kill()
     }
@@ -162,9 +193,10 @@ function App() {
 
             <div className="hidden md:flex space-x-1 bg-white/80 p-1.5 rounded-full border border-slate-200/60">
               <a href="#beranda" className="px-5 py-2 rounded-full text-sm font-semibold text-slate-600 hover:text-brand-600 hover:bg-white transition-all">Beranda</a>
+              <a href="#tentang" className="px-5 py-2 rounded-full text-sm font-semibold text-slate-600 hover:text-brand-600 hover:bg-white transition-all">Tentang Kami</a>
               <a href="#fitur" className="px-5 py-2 rounded-full text-sm font-semibold text-slate-600 hover:text-brand-600 hover:bg-white transition-all">Fitur</a>
               <a href="#ai-demo" className="px-5 py-2 rounded-full text-sm font-semibold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 hover:text-brand-600 hover:bg-white transition-all">
-                <i className="fas fa-sparkles text-yellow-400 mr-1"></i> AI Intelligence
+                <i className="fas fa-sparkles text-yellow-400 mr-1"></i> Brainys
               </a>
               <a href="#mobile" className="px-5 py-2 rounded-full text-sm font-semibold text-slate-600 hover:text-brand-600 hover:bg-white transition-all">App</a>
               <a href="#harga" className="px-5 py-2 rounded-full text-sm font-semibold text-slate-600 hover:text-brand-600 hover:bg-white transition-all">Harga</a>
@@ -195,9 +227,10 @@ function App() {
         >
           <div className="px-4 pt-2 pb-6 space-y-2">
             <a href="#beranda" className="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition" onClick={() => setMobileOpen(false)}>Beranda</a>
+            <a href="#tentang" className="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition" onClick={() => setMobileOpen(false)}>Tentang Kami</a>
             <a href="#fitur" className="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition" onClick={() => setMobileOpen(false)}>Fitur</a>
             <a href="#ai-demo" className="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition" onClick={() => setMobileOpen(false)}>
-              <i className="fas fa-sparkles text-yellow-500 mr-2"></i>AI Intelligence
+              <i className="fas fa-sparkles text-yellow-500 mr-2"></i>Brainys
             </a>
             <a href="#mobile" className="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition" onClick={() => setMobileOpen(false)}>Mobile App</a>
             <a href="#harga" className="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition" onClick={() => setMobileOpen(false)}>Harga</a>
@@ -242,7 +275,7 @@ function App() {
                   Lihat Penawaran
                 </a>
                 <a href="#ai-demo" className="glass text-slate-700 border border-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white hover:border-slate-200 transition-all duration-300 flex items-center justify-center gap-3">
-                  <i className="fas fa-sparkles text-yellow-500"></i> Coba Demo AI
+                  <i className="fas fa-sparkles text-yellow-500"></i> Coba Brainys
                 </a>
               </div>
               <div className="mt-10">
@@ -400,6 +433,85 @@ function App() {
         </div>
       </section>
 
+      <section id="tentang" className="relative w-full bg-white border-y border-slate-200/80 py-24 md:py-32 overflow-x-clip">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <div className="flex items-center justify-center gap-4 mb-6">
+              <span className="h-px w-10 bg-brand-500"></span>
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-brand-600">Tentang Kami</span>
+              <span className="h-px w-10 bg-brand-500"></span>
+            </div>
+            <h2 className="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 tracking-tight leading-tight">
+              Lebih dari Sistem, <span className="text-gradient">Mitra Transformasi Kampus</span>
+            </h2>
+            <p className="text-lg md:text-xl text-slate-600 leading-relaxed">
+              OASYS Edutech Indonesia berpusat di Bandung dan mendampingi perguruan tinggi membangun pengelolaan akademik yang rapi, transparan, dan siap mengikuti perubahan.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 rounded-[2rem] overflow-hidden border border-slate-200 shadow-[0_24px_70px_rgba(15,23,42,0.07)]">
+            <div className="lg:col-span-5 relative bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 min-h-[360px] lg:min-h-[540px] flex items-center justify-center p-10 overflow-hidden">
+              <div className="absolute w-72 h-72 rounded-full border border-white/10"></div>
+              <div className="absolute w-[26rem] h-[26rem] rounded-full border border-white/5"></div>
+              <div className="relative z-10 w-64 h-64 md:w-72 md:h-72 rounded-full bg-white shadow-2xl flex items-center justify-center p-6">
+                <img
+                  src={heroImg}
+                  alt="Ilustrasi OASYS Edutech Indonesia"
+                  className="w-full h-full object-contain"
+                  data-speed="1.05"
+                  loading="lazy"
+                />
+              </div>
+              <div className="absolute bottom-6 left-8 z-10 flex items-center gap-3 text-white/75 text-xs font-semibold uppercase tracking-[0.2em]">
+                <span className="w-2 h-2 rounded-full bg-brand-400"></span>
+                OASYS Edutech Indonesia
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 p-8 sm:p-12 lg:p-14 flex flex-col justify-center bg-white">
+              <div className="divide-y divide-slate-100">
+                <div className="flex gap-6 py-6 first:pt-0">
+                  <span className="text-3xl font-extrabold text-slate-200 leading-none">01</span>
+                  <div>
+                    <h3 className="text-xl font-bold text-slate-900 mb-2">Berangkat dari Kebutuhan Kampus</h3>
+                    <p className="text-slate-600 leading-relaxed">
+                      Proses akademik yang tersebar di banyak berkas sering memperlambat keputusan. OASYS menyatukannya dalam satu ruang kerja digital yang mudah dipakai seluruh civitas academica.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex gap-6 py-6">
+                  <span className="text-3xl font-extrabold text-slate-200 leading-none">02</span>
+                  <div>
+                    <h3 className="text-xl font-bold text-slate-900 mb-2">Satu Ekosistem yang Terhubung</h3>
+                    <p className="text-slate-600 leading-relaxed">
+                      Data mahasiswa, dosen, penerimaan, dan keuangan berjalan dalam satu sistem berbasis SaaS tanpa biaya instalasi, sehingga pembaruan dan pengembangan terus berjalan stabil.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex gap-6 py-6 last:pb-0">
+                  <span className="text-3xl font-extrabold text-slate-200 leading-none">03</span>
+                  <div>
+                    <h3 className="text-xl font-bold text-slate-900 mb-2">Selaras dengan Arah Pendidikan</h3>
+                    <p className="text-slate-600 leading-relaxed">
+                      Integrasi Feeder DIKTI dan dukungan kurikulum Merdeka Belajar Kampus Merdeka membantu institusi melapor lebih cepat dan menjaga akurasi data.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-10 pt-8 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center gap-4">
+                <a href="#fitur" className="inline-flex items-center justify-center gap-3 bg-slate-900 hover:bg-slate-800 text-white px-7 py-3.5 rounded-xl font-bold transition shadow-lg hover:shadow-xl">
+                  Jelajahi Fitur <i className="fas fa-arrow-right"></i>
+                </a>
+                <a href="#kontak" className="inline-flex items-center justify-center gap-2 text-brand-700 font-bold hover:text-brand-900 transition px-2">
+                  Konsultasi bersama tim <i className="fas fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="ai-section" className="relative z-10 min-h-screen w-full flex overflow-hidden">
         <div id="ai-demo" className="relative min-h-screen w-full flex items-center bg-slate-900 py-24 overflow-hidden">
           <div className="absolute inset-0 z-0 pointer-events-none">
@@ -414,7 +526,7 @@ function App() {
                 <i className="fas fa-sparkles text-yellow-400 mr-2"></i> Powered by Gemini AI
               </div>
               <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-                OASYS <span className="text-gradient-ai">AI Intelligence</span>
+                <span className="text-gradient-ai">Brainys</span>
               </h2>
               <p className="text-lg text-slate-400 max-w-2xl mx-auto">
                 Tingkatkan efisiensi akademik dengan kecerdasan buatan. Bantu dosen membuat silabus, analisis performa mahasiswa, hingga asisten virtual 24/7.
@@ -479,10 +591,7 @@ function App() {
         </div>
       </section>
 
-      <section id="fitur" className="relative min-h-screen w-full flex items-center py-24 overflow-hidden">
-        <div className="absolute top-10 right-[8%] w-80 h-80 bg-blue-200/40 rounded-full blur-3xl pointer-events-none" data-speed="0.85"></div>
-        <div className="absolute bottom-10 left-[8%] w-80 h-80 bg-purple-200/40 rounded-full blur-3xl pointer-events-none" data-speed="0.85"></div>
-
+      <section id="fitur" className="relative min-h-screen w-full flex items-center py-24 bg-slate-50 overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10" data-speed="0.95">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6 tracking-tight">Mengapa Memilih OASYS?</h2>
@@ -523,85 +632,145 @@ function App() {
         </div>
       </section>
 
-      <section id="produk" className="relative w-full overflow-hidden bg-slate-50">
-        <div className="products-track flex h-screen will-change-transform">
-          <div className="w-screen h-screen flex-shrink-0 flex items-center justify-center relative overflow-hidden border-r border-slate-200/60">
-            <div className="produk-parallax-bg absolute top-16 left-[8%] w-80 h-80 bg-blue-200/50 rounded-full blur-3xl pointer-events-none"></div>
-            <div className="produk-parallax-bg absolute bottom-16 right-[8%] w-80 h-80 bg-purple-200/50 rounded-full blur-3xl pointer-events-none"></div>
-            <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
-              <span className="inline-flex items-center px-4 py-2 rounded-full bg-white border border-slate-200 text-brand-700 text-sm font-bold mb-6 shadow-sm">
+      <section id="produk" className="relative w-full overflow-x-clip bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+          <div className="lg:col-span-5">
+            <div id="produk-info" className="lg:h-screen flex flex-col justify-center py-20 lg:py-0">
+              <span className="inline-flex self-start items-center px-4 py-2 rounded-full bg-white border border-slate-200 text-brand-700 text-sm font-bold mb-6 shadow-sm">
                 Produk OASYS
               </span>
               <h2 className="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 tracking-tight leading-tight">
                 Satu Ekosistem untuk <br />
                 <span className="text-gradient">Kampus Digital</span>
               </h2>
-              <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+              <p className="text-lg md:text-xl text-slate-600 max-w-xl mb-10 leading-relaxed">
                 OASYS menghadirkan rangkaian produk modular yang saling terintegrasi untuk mengelola akademik, penerimaan mahasiswa, hingga keuangan kampus.
               </p>
-              <div className="flex items-center justify-center gap-3 text-slate-400">
+              <div className="flex items-center gap-3 text-slate-400">
                 <span className="text-sm font-semibold tracking-widest uppercase">Scroll untuk jelajahi</span>
-                <i className="fas fa-arrow-right animate-pulse"></i>
+                <i className="fas fa-arrow-down animate-pulse"></i>
               </div>
             </div>
           </div>
 
-          {products.map((p, i) => (
-            <div
-              key={p.name}
-              className="w-screen h-screen flex-shrink-0 flex items-center relative overflow-hidden bg-white border-r border-slate-100"
-            >
-              <div className={`produk-parallax-bg absolute top-10 right-[-5%] w-[45%] h-[70%] ${p.glow} blur-3xl opacity-40 pointer-events-none`}></div>
-              <div className={`produk-parallax-num absolute left-[6%] top-1/2 -translate-y-1/2 text-[18rem] md:text-[24rem] font-extrabold text-slate-100/80 leading-none select-none pointer-events-none`}>
-                0{i + 1}
-              </div>
-              <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
-                <div className="produk-parallax-fg">
-                  <div className="flex items-center gap-4 mb-6">
-                    <span className="text-6xl md:text-7xl font-extrabold text-slate-200">0{i + 1}</span>
-                    <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-bold text-white bg-gradient-to-r ${p.color}`}>
-                      {p.tag}
-                    </span>
-                  </div>
-                  <h3 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-5 tracking-tight">{p.name}</h3>
-                  <p className="text-lg text-slate-600 leading-relaxed mb-8 max-w-xl">{p.desc}</p>
-                  <ul className="space-y-4">
-                    {p.points.map((pt) => (
-                      <li key={pt} className="flex items-center gap-3 text-slate-700 font-medium">
-                        <span className={`w-8 h-8 rounded-lg bg-gradient-to-br ${p.color} flex items-center justify-center text-white text-sm shadow-sm`}>
-                          <i className="fas fa-check"></i>
-                        </span>
-                        {pt}
-                      </li>
-                    ))}
-                  </ul>
+          <div className="lg:col-span-7 py-8 lg:py-24 border-t lg:border-t-0 lg:border-l border-slate-200 divide-y divide-slate-200">
+            {products.map((p, i) => (
+              <div key={p.name} className="min-h-[55vh] lg:min-h-[70vh] flex flex-col justify-center py-12 lg:px-12">
+                <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-slate-400 mb-5">
+                  <span>0{i + 1}</span>
+                  <span className="text-slate-300">&middot;</span>
+                  <span>{p.tag}</span>
                 </div>
-
-                <div className={`relative produk-parallax-fg ${i === products.length - 1 ? 'lg:mr-16' : ''}`}>
-                  <div className={`absolute -inset-4 bg-gradient-to-r ${p.color} rounded-[2rem] blur-2xl opacity-20`}></div>
-                  <div className="relative glass rounded-3xl p-8 md:p-10 border border-white/70 shadow-2xl">
-                    <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${p.color} flex items-center justify-center text-white text-2xl shadow-lg mb-6`}>
-                      <i className={`fas ${p.icon}`}></i>
-                    </div>
-                    <p className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-2">Modul</p>
-                    <p className="text-2xl font-bold text-slate-900 mb-6">{p.name}</p>
-                    <div className="space-y-3">
-                      {p.points.map((pt) => (
-                        <div key={pt} className="flex items-center justify-between bg-slate-50 rounded-xl px-4 py-3 border border-slate-100">
-                          <span className="text-sm font-medium text-slate-700">{pt}</span>
-                          <i className="fas fa-arrow-right text-slate-300 text-xs"></i>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                <div className="flex items-center gap-4 mb-5">
+                  <i className={`fas ${p.icon} text-slate-400 text-2xl`}></i>
+                  <h3 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">{p.name}</h3>
                 </div>
+                <p className="text-lg md:text-xl text-slate-600 leading-relaxed mb-8 max-w-2xl">{p.desc}</p>
+                <ul className="flex flex-wrap gap-x-8 gap-y-3">
+                  {p.points.map((pt) => (
+                    <li key={pt} className="flex items-center gap-2 text-sm font-medium text-slate-700">
+                      <i className="fas fa-check text-brand-600 text-xs"></i>
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
-      <footer id="kontak" className="relative min-h-screen w-full flex items-center bg-slate-900 text-slate-300 py-20 overflow-hidden">
+      <section id="cta" className="relative min-h-screen w-full flex items-center justify-center bg-slate-50 overflow-x-clip py-24">
+        <div className="absolute -top-52 left-[4%] w-[32rem] h-[32rem] bg-blue-300/30 rounded-full blur-3xl pointer-events-none" data-speed="0.9"></div>
+        <div className="absolute -top-40 right-[4%] w-[28rem] h-[28rem] bg-purple-300/25 rounded-full blur-3xl pointer-events-none" data-speed="0.85"></div>
+        <div className="absolute -bottom-32 right-[8%] w-96 h-96 bg-brand-200/30 rounded-full blur-3xl pointer-events-none" data-speed="0.9"></div>
+
+        <div className="max-w-4xl mx-auto px-6 text-center relative z-10" data-speed="0.95">
+          <span className="inline-flex items-center px-4 py-2 rounded-full bg-brand-50 border border-brand-100 text-brand-700 text-sm font-bold mb-8">
+            <i className="fas fa-rocket mr-2"></i>
+            Mulai Transformasi Digital
+          </span>
+          <h2 className="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 tracking-tight leading-tight">
+            Siap Modernisasi <br />
+            <span className="text-gradient">Sistem Kampus Anda?</span>
+          </h2>
+          <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+            Konsultasikan kebutuhan perguruan tinggi Anda bersama tim OASYS Edutech Indonesia. Kami siap membantu dari perencanaan hingga implementasi.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href="https://wa.me/6285399055225"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-brand-600 to-purple-600 hover:from-brand-500 hover:to-purple-500 text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-brand-500/30 transition transform hover:-translate-y-0.5 active:scale-95"
+            >
+              <i className="fab fa-whatsapp text-xl"></i>
+              Hubungi Kami
+            </a>
+            <a
+              href="#kontak"
+              className="inline-flex items-center justify-center gap-3 bg-white text-slate-800 font-bold px-8 py-4 rounded-xl border border-slate-200 hover:bg-slate-50 transition shadow-sm"
+            >
+              <i className="fas fa-envelope text-brand-600"></i>
+              Info Kontak
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact-cta" className="relative w-full bg-white py-16 md:py-20 overflow-x-clip">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative rounded-[2rem] bg-gradient-to-br from-brand-700 via-indigo-700 to-purple-700 overflow-hidden px-8 py-12 md:px-14 md:py-16">
+            <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-white/10 blur-3xl pointer-events-none"></div>
+            <div className="absolute -bottom-24 left-1/3 w-80 h-80 rounded-full bg-sky-300/15 blur-3xl pointer-events-none"></div>
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-7">
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-blue-200 mb-4">
+                  <i className="fas fa-comments"></i> Contact Us
+                </span>
+                <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-5 tracking-tight leading-tight">
+                  Punya Pertanyaan? <br /> Tim Kami Siap Membantu
+                </h2>
+                <p className="text-lg text-blue-100/90 max-w-xl leading-relaxed">
+                  Ceritakan kebutuhan institusi Anda. Kami siap menindaklanjuti lewat WhatsApp atau email untuk mendiskusikan solusi yang tepat.
+                </p>
+              </div>
+              <div className="lg:col-span-5 flex flex-col gap-4">
+                <a
+                  href="https://wa.me/6285399055225"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center gap-4 bg-white/10 hover:bg-white/20 border border-white/20 rounded-2xl px-6 py-5 transition"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-white text-green-600 flex items-center justify-center text-xl shrink-0">
+                    <i className="fab fa-whatsapp"></i>
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-xs font-semibold uppercase tracking-widest text-blue-200">WhatsApp</p>
+                    <p className="text-lg font-bold text-white">+62 853 9905 5225</p>
+                  </div>
+                  <i className="fas fa-arrow-right text-white/70 group-hover:translate-x-1 transition"></i>
+                </a>
+                <a
+                  href="mailto:hi@oasys.id"
+                  className="group flex items-center gap-4 bg-white/10 hover:bg-white/20 border border-white/20 rounded-2xl px-6 py-5 transition"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-white text-brand-600 flex items-center justify-center text-xl shrink-0">
+                    <i className="fas fa-envelope"></i>
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-xs font-semibold uppercase tracking-widest text-blue-200">Email</p>
+                    <p className="text-lg font-bold text-white">hi@oasys.id</p>
+                  </div>
+                  <i className="fas fa-arrow-right text-white/70 group-hover:translate-x-1 transition"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer id="kontak" className="relative w-full bg-slate-900 text-slate-300 py-20 overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-500 via-purple-500 to-brand-500"></div>
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-brand-600/20 rounded-full blur-3xl pointer-events-none" data-speed="0.9"></div>
         <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl pointer-events-none" data-speed="0.9"></div>
@@ -667,9 +836,10 @@ function App() {
               </h4>
               <ul className="space-y-4">
                 <li><a href="#beranda" className="text-slate-400 hover:text-white hover:pl-2 transition-all block">Beranda</a></li>
+                <li><a href="#tentang" className="text-slate-400 hover:text-white hover:pl-2 transition-all block">Tentang Kami</a></li>
                 <li><a href="#fitur" className="text-slate-400 hover:text-white hover:pl-2 transition-all block">Fitur &amp; Modul</a></li>
                 <li><a href="#produk" className="text-slate-400 hover:text-white hover:pl-2 transition-all block">Produk</a></li>
-                <li><a href="#ai-demo" className="text-slate-400 hover:text-white hover:pl-2 transition-all block">AI Intelligence</a></li>
+                <li><a href="#ai-demo" className="text-slate-400 hover:text-white hover:pl-2 transition-all block">Brainys</a></li>
               </ul>
             </div>
           </div>
